@@ -1,10 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Vik's Claude Skills | Victor Tarra</title>
-<meta name="description" content="Skills Victor Tarra created and used with Claude, plus the abilities built through his projects.">
+<meta name="description" content="Skills Victor Tarra created and used with Claude, plus a library of useful skills to copy or download.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -53,32 +54,69 @@ body { font-family: 'Inter', sans-serif; color: #1E2235; font-size: 10pt; }
 .ptitle { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2mm; }
 .ptitle .brand { display: flex; gap: 7px; align-items: center; font-family: 'Poppins'; font-weight: 600; color: #4338CA; font-size: 9.5pt; }
 
-/* web overrides */
 @page { size: auto; }
-html { background: #EEEDF8; }
-body { padding: 0 0 40px; }
-.page { width: auto; max-width: 900px; height: auto; margin: 0 auto; padding: 36px 32px 28px; background: #fff; overflow: visible; }
-.page.cover { padding: 0 0 28px; background: #F6F5FF; }
-.foot { display: none; }
-.ptitle { display: none; }
+html { background: #07070D; }
+body { color: #E4E4F0; padding-bottom: 40px; background: radial-gradient(1200px 500px at 50% -100px, #1B1640 0%, #07070D 60%); }
+.page { width: auto; max-width: 960px; height: auto; margin: 0 auto; padding: 36px 32px 28px; background: transparent; overflow: visible; }
+.page.cover { padding: 0 0 28px; background: transparent; }
+.hero { border-radius: 0 0 24px 24px; background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 55%, #5B4BEA 100%); }
+.foot, .ptitle { display: none; }
 .stats { margin: -32px 32px 0; }
+.stat { background: #12121F; border: 1px solid #25253B; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.stat .l { color: #9CA0B8; }
 .inner { padding: 28px 32px 0; }
-.topbar { max-width: 900px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; font-size: 10pt; }
-.topbar a { color: #4338CA; text-decoration: none; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
-.topbar a.btn { background: #4338CA; color: #fff; padding: 8px 14px; border-radius: 10px; }
-.sitefoot { max-width: 900px; margin: 0 auto; padding: 18px 32px; font-size: 9pt; color: #6B7086; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.sitefoot a { color: #4338CA; }
-.card { transition: transform .15s, box-shadow .15s; }
-.card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(49,46,129,.10); }
-@media (max-width: 720px) {
+.secnum { color: #3B3770; }
+.sectitle h2 { color: #F1F0FF; }
+.secsub { color: #8B8FA8; }
+.card { background: #12121F; border-color: #25253B; transition: transform .15s, border-color .15s; }
+.card:hover { transform: translateY(-2px); border-color: #4F46E5; }
+.card h3 { color: #F1F0FF; }
+.card p { color: #A9ADC4; }
+.meta { color: #6E728C; }
+.t-green { background: rgba(34,197,94,.14); color: #4ADE80; } .t-amber { background: rgba(245,158,11,.14); color: #FBBF24; }
+.t-indigo { background: rgba(99,102,241,.16); color: #A5B4FC; } .t-grey { background: rgba(148,163,184,.12); color: #94A3B8; }
+.ab { background: #12121F; border: 1px solid #25253B; } .abi { background: #1C1B33; }
+.ab b { color: #F1F0FF; } .ab span { color: #9CA0B8; }
+.note { background: rgba(245,158,11,.08) !important; border-color: rgba(245,158,11,.3) !important; color: #FCD9A0 !important; }
+.note.ok { background: rgba(34,197,94,.08) !important; border-color: rgba(34,197,94,.3) !important; color: #A7F3C5 !important; }
+.topbar { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px 32px; font-size: 10pt; gap: 10px; flex-wrap: wrap; }
+.topbar a { color: #C7D2FE; text-decoration: none; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; }
+.topbar .links { display: flex; gap: 8px; flex-wrap: wrap; }
+.topbar a.btn { background: #4F46E5; color: #fff; padding: 8px 14px; border-radius: 10px; }
+.topbar a.btn.alt { background: #1C1B33; border: 1px solid #2F2E52; }
+.sitefoot { max-width: 960px; margin: 0 auto; padding: 18px 32px; font-size: 9pt; color: #6E728C; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.sitefoot a, .credit a { color: #A5B4FC; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.act { display: inline-flex; gap: 6px; align-items: center; font: 600 8.5pt Inter, sans-serif; color: #C7D2FE; background: #1C1B33; border: 1px solid #2F2E52; padding: 6px 10px; border-radius: 8px; text-decoration: none; cursor: pointer; }
+.act:hover { border-color: #6366F1; }
+.act.primary { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+.act.ghost { background: transparent; }
+.act.done { background: #14532D; border-color: #16A34A; color: #BBF7D0; }
+.act:focus-visible, summary:focus-visible, .topbar a:focus-visible { outline: 2px solid #A5B4FC; outline-offset: 2px; }
+.warn { display: flex; gap: 6px; align-items: flex-start; font-size: 8pt; color: #FBBF24; margin: -2px 0 4px; line-height: 1.4; }
+details { margin-top: 8px; }
+summary { cursor: pointer; font-size: 8.5pt; color: #8B8FA8; }
+.kb { color: #5C607A; margin-left: 4px; }
+pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; border: 1px solid #25253B; border-radius: 10px; padding: 12px; font: 8pt/1.55 'JetBrains Mono', ui-monospace, monospace; color: #C9CBE0; white-space: pre-wrap; word-break: break-word; }
+.libgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.filters button { font: 600 8.5pt Inter, sans-serif; color: #A9ADC4; background: #12121F; border: 1px solid #25253B; border-radius: 20px; padding: 6px 12px; cursor: pointer; }
+.filters button[aria-pressed="true"] { background: #4F46E5; border-color: #4F46E5; color: #fff; }
+.credit { font-size: 8.5pt; color: #6E728C; margin-top: 12px; line-height: 1.5; }
+.readme { background: #12121F; border: 1px solid #25253B; border-radius: 14px; padding: 16px; }
+.readme .rhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.readme h3 { display: flex; gap: 8px; align-items: center; color: #F1F0FF; font-size: 11pt; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: #16A34A; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 9.5pt; font-weight: 600; transition: transform .2s; z-index: 9; }
+.toast.show { transform: translateX(-50%) translateY(0); }
+@media (max-width: 760px) {
   .hero { padding: 40px 20px 52px; } .hero h1 { font-size: 26pt; }
   .who { flex-wrap: wrap; gap: 10px; }
   .stats { grid-template-columns: 1fr 1fr; margin: -32px 16px 0; }
   .inner { padding: 24px 16px 0; } .page { padding: 28px 16px 20px; }
-  .grid, .abgrid { grid-template-columns: 1fr; }
+  .grid, .abgrid, .libgrid { grid-template-columns: 1fr; }
   .topbar, .sitefoot { padding-left: 16px; padding-right: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .toast { transition: none; } .card:hover { transform: none; } }
 </style></head><body>
 <nav class="topbar" aria-label="Page"><a href="../">
 <svg
@@ -88,7 +126,7 @@ body { padding: 0 0 40px; }
   height="15"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#C7D2FE"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -97,6 +135,41 @@ body { padding: 0 0 40px; }
   <circle cx="12" cy="7" r="4" />
 </svg>
  Victor Tarra</a>
+<div class="links"><a class="btn alt" href="#library">
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+ Skill library</a><a class="btn alt" href="README.md" download>
+<svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+</svg>
+ README</a>
 <a class="btn" href="Vik-Claude-Skills-Portfolio.pdf" download>
 <svg
   class="lucide lucide-file-text"
@@ -116,7 +189,7 @@ body { padding: 0 0 40px; }
   <path d="M16 13H8" />
   <path d="M16 17H8" />
 </svg>
- Download PDF</a></nav>
+ PDF</a></div></nav>
 <main>
 
 <div class="page cover">
@@ -232,7 +305,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -288,7 +361,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -399,7 +472,7 @@ body { padding: 0 0 40px; }
   height="16"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#C2410C"
+  stroke="#FBBF24"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -422,7 +495,7 @@ body { padding: 0 0 40px; }
   height="14"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -443,7 +516,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -635,7 +708,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -925,7 +998,7 @@ body { padding: 0 0 40px; }
   height="14"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -946,7 +1019,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -964,7 +1037,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -982,7 +1055,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -1000,7 +1073,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -1018,7 +1091,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -1036,7 +1109,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -1053,7 +1126,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -1074,7 +1147,7 @@ body { padding: 0 0 40px; }
   height="18"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#4338CA"
+  stroke="#A5B4FC"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -1350,7 +1423,7 @@ body { padding: 0 0 40px; }
       </div>
     </div>
   </div>
-  <div class="note" style="background:#F0FDF4;border-color:#BBF7D0;color:#166534">
+  <div class="note ok">
 <svg
   class="lucide lucide-lightbulb"
   xmlns="http://www.w3.org/2000/svg"
@@ -1358,7 +1431,7 @@ body { padding: 0 0 40px; }
   height="16"
   viewBox="0 0 24 24"
   fill="none"
-  stroke="#15803D"
+  stroke="#4ADE80"
   stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
@@ -1370,6 +1443,1839 @@ body { padding: 0 0 40px; }
 <div><b>Suggestion (my opinion):</b> Perfume Matchmaker is the one unfinished skill. If you still want it, it can be reworked to use your real product photos, the way your review cards ended up, and then saved.</div></div>
   <div class="foot"><span>Vik's Claude Skills Portfolio</span><span>3 / 3</span></div>
 </div>
-</main>
-<footer class="sitefoot"><span>&copy; 2026 Victor Tarra</span><span>Compiled Dec 14, 2026 &middot; <a href="../">Back to portfolio</a></span></footer>
-</body></html>
+
+<div class="page" id="library">
+  <div class="sec"><div class="secnum">06</div>
+      <div><div class="sectitle">
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#4338CA"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<h2>Useful skills you can add</h2></div><p class="secsub">Real skills from Anthropic&rsquo;s public library. Copy the SKILL.md, download it, or grab the full folder as a .zip.</p></div></div>
+  <div class="filters" role="group" aria-label="Filter skills"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Creative">Creative</button><button aria-pressed="false" data-f="Design">Design</button><button aria-pressed="false" data-f="Dev">Dev</button><button aria-pressed="false" data-f="Documents">Documents</button><button aria-pressed="false" data-f="Skills">Skills</button><button aria-pressed="false" data-f="Thinking">Thinking</button></div>
+  <div class="libgrid">
+    <article class="lib card">
+      <div class="ico" style="background:#F0624D">
+<svg
+  class="lucide lucide-palette"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>frontend-design</h3><span class="tag t-indigo">Design</span></div>
+        <p>Pushes web UI away from the generic AI look: picks a clear visual direction, typography and layout before coding. Good for MyPortfolio and EvenFold.</p>
+        
+        <div class="actions">
+          <button class="act" data-copy="library/frontend-design-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/frontend-design-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/frontend-design.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/frontend-design-SKILL.md"><summary>Preview SKILL.md <span class="kb">9.2 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#0E9F8E">
+<svg
+  class="lucide lucide-monitor"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>webapp-testing</h3><span class="tag t-indigo">Dev</span></div>
+        <p>Lets Claude open your local web app in Playwright, click through it, take screenshots and read console errors.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (examples, scripts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/webapp-testing-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/webapp-testing-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/webapp-testing.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/webapp-testing-SKILL.md"><summary>Preview SKILL.md <span class="kb">3.8 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#2563EB">
+<svg
+  class="lucide lucide-layout-template"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="7" x="3" y="3" rx="1" />
+  <rect width="9" height="7" x="3" y="14" rx="1" />
+  <rect width="5" height="7" x="16" y="14" rx="1" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>web-artifacts-builder</h3><span class="tag t-indigo">Dev</span></div>
+        <p>Builds bigger multi-component HTML artifacts with React, Tailwind and shadcn/ui.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (scripts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/web-artifacts-builder-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/web-artifacts-builder-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/web-artifacts-builder.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/web-artifacts-builder-SKILL.md"><summary>Preview SKILL.md <span class="kb">3.0 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#7C3AED">
+<svg
+  class="lucide lucide-puzzle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>mcp-builder</h3><span class="tag t-indigo">Dev</span></div>
+        <p>Step-by-step guide to building your own MCP connector, so Claude can talk to an app or API you choose.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (reference, scripts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/mcp-builder-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/mcp-builder-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/mcp-builder.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/mcp-builder-SKILL.md"><summary>Preview SKILL.md <span class="kb">10.9 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#475569">
+<svg
+  class="lucide lucide-code-xml"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>claude-api</h3><span class="tag t-indigo">Dev</span></div>
+        <p>Reference for building with the Claude API and SDKs: model names, tool use, streaming, caching.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (csharp, curl, go, java…). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/claude-api-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/claude-api-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/claude-api.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/claude-api" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/claude-api-SKILL.md"><summary>Preview SKILL.md <span class="kb">112.3 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#0E9F8E">
+<svg
+  class="lucide lucide-hammer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9" />
+  <path d="m18 15 4-4" />
+  <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>skill-creator</h3><span class="tag t-indigo">Skills</span></div>
+        <p>Write, test and improve your own skills. You already used it for Instagram Story Album.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (agents, assets, eval-viewer, references…). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/skill-creator-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/skill-creator-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/skill-creator.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/skill-creator" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/skill-creator-SKILL.md"><summary>Preview SKILL.md <span class="kb">32.4 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#E09B12">
+<svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>discernment-nudge</h3><span class="tag t-indigo">Thinking</span></div>
+        <p>After advice or a draft you'll act on, Claude adds a short prompt to check assumptions. Fits your 'accuracy first' style.</p>
+        
+        <div class="actions">
+          <button class="act" data-copy="library/discernment-nudge-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/discernment-nudge-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/discernment-nudge.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/discernment-nudge" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/discernment-nudge-SKILL.md"><summary>Preview SKILL.md <span class="kb">10.3 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#D9467A">
+<svg
+  class="lucide lucide-images"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 22H4a2 2 0 0 1-2-2V6" />
+  <path d="m22 13-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18" />
+  <circle cx="12" cy="8" r="2" />
+  <rect width="16" height="16" x="6" y="2" rx="2" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>canvas-design</h3><span class="tag t-indigo">Design</span></div>
+        <p>Makes posters and static visual pieces as PNG or PDF, guided by a written design philosophy. Comes with fonts.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (canvas-fonts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/canvas-design-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/canvas-design-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/canvas-design.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/canvas-design" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/canvas-design-SKILL.md"><summary>Preview SKILL.md <span class="kb">11.7 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#4338CA">
+<svg
+  class="lucide lucide-layers"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>theme-factory</h3><span class="tag t-indigo">Design</span></div>
+        <p>10 ready colour-and-font themes to apply to slides, docs or landing pages for a consistent look.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (theme-showcase.pdf, themes). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/theme-factory-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/theme-factory-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/theme-factory.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/theme-factory" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/theme-factory-SKILL.md"><summary>Preview SKILL.md <span class="kb">3.1 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#F0624D">
+<svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>algorithmic-art</h3><span class="tag t-indigo">Creative</span></div>
+        <p>Generative art with p5.js: seeded randomness and sliders to explore variations.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (templates). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/algorithmic-art-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/algorithmic-art-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/algorithmic-art.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/algorithmic-art" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/algorithmic-art-SKILL.md"><summary>Preview SKILL.md <span class="kb">19.3 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#2563EB">
+<svg
+  class="lucide lucide-file-type"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M9 13v-1h6v1" />
+  <path d="M12 12v6" />
+  <path d="M11 18h2" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>docx</h3><span class="tag t-indigo">Documents</span></div>
+        <p>Create and edit Word files, including tracked changes. Already built into Claude; here for reference.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (scripts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/docx-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/docx-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/docx.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/docx" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/docx-SKILL.md"><summary>Preview SKILL.md <span class="kb">7.3 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#DC2626">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>pdf</h3><span class="tag t-indigo">Documents</span></div>
+        <p>Read, merge, split, fill forms and make PDFs. Already built into Claude.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (FORMS.md, REFERENCE.md, scripts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/pdf-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/pdf-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/pdf.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/pdf" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/pdf-SKILL.md"><summary>Preview SKILL.md <span class="kb">7.9 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#F0624D">
+<svg
+  class="lucide lucide-presentation"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 3h20" />
+  <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
+  <path d="m7 21 5-5 5 5" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>pptx</h3><span class="tag t-indigo">Documents</span></div>
+        <p>Create and edit PowerPoint decks from templates or scratch. Already built into Claude.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (scripts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/pptx-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/pptx-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/pptx.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/pptx" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/pptx-SKILL.md"><summary>Preview SKILL.md <span class="kb">27.7 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article>
+    <article class="lib card">
+      <div class="ico" style="background:#16A34A">
+<svg
+  class="lucide lucide-sheet"
+  xmlns="http://www.w3.org/2000/svg"
+  width="22"
+  height="22"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <line x1="3" x2="21" y1="9" y2="9" />
+  <line x1="3" x2="21" y1="15" y2="15" />
+  <line x1="9" x2="9" y1="9" y2="21" />
+  <line x1="15" x2="15" y1="9" y2="21" />
+</svg>
+</div>
+      <div class="cbody">
+        <div class="chead"><h3>xlsx</h3><span class="tag t-indigo">Documents</span></div>
+        <p>Spreadsheets with formulas, formatting and charts. Already built into Claude.</p>
+        <div class="warn">
+<svg
+  class="lucide lucide-info"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#FBBF24"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg>
+ Uses extra files (scripts). Copying SKILL.md alone won't be enough; get the full .zip.</div>
+        <div class="actions">
+          <button class="act" data-copy="library/xlsx-SKILL.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy SKILL.md</span></button>
+          <a class="act" href="library/xlsx-SKILL.md" download="SKILL.md">
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+          <a class="act primary" href="library/xlsx.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Full skill .zip</span></a>
+          <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/xlsx" target="_blank" rel="noopener">
+<svg
+  class="lucide lucide-git-branch"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" />
+</svg>
+<span>Source</span></a>
+        </div>
+        <details data-src="library/xlsx-SKILL.md"><summary>Preview SKILL.md <span class="kb">9.5 KB</span></summary><pre>Loading…</pre></details>
+      </div>
+    </article></div>
+  <p class="credit">Files copied unchanged from <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a> (commit c82f95b), licensed under the <a href="library/LICENSE-Apache-2.0.txt">Apache License 2.0</a>. The short descriptions are mine. Built-in ones (docx, pdf, pptx, xlsx) are already in Claude, so you only need them for Claude Code or the API.</p>
+</div>
+<div class="page" id="readme">
+  <div class="sec"><div class="secnum">07</div>
+      <div><div class="sectitle">
+<svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#4338CA"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 7v14" />
+  <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+</svg>
+<h2>README</h2></div><p class="secsub">The README for this page, ready to copy or download.</p></div></div>
+  <div class="readme">
+    <div class="rhead"><h3>
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#A5B4FC"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+ README.md</h3>
+      <div class="actions" style="margin:0">
+        <button class="act" data-copy="README.md">
+<svg
+  class="lucide lucide-square-pen"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#C7D2FE"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+  <path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" />
+</svg>
+<span>Copy</span></button>
+        <a class="act primary" href="README.md" download>
+<svg
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+<span>Download .md</span></a>
+      </div></div>
+    <pre style="max-height:420px"># Vik&#x27;s Claude Skills
+
+A page about the skills I made and used with Claude, plus a library of useful skills you can copy or download.
+
+**Live page:** https://tarravictor.github.io/MyPortfolio/skills/
+**PDF version:** [Vik-Claude-Skills-Portfolio.pdf](Vik-Claude-Skills-Portfolio.pdf)
+
+## What&#x27;s on the page
+
+1. **Skills I created** - Instagram Story Album (saved) and Perfume Matchmaker (draft)
+2. **Add-on skills and plugins** - Humanizer, Caveman, UI/UX Pro Max, Finance plugin
+3. **Built-in skills and tools I used** - Skill Creator, Word, PowerPoint, PDF, Google Sheets, computer use
+4. **Abilities I built** - programming, systems analysis, UI/UX, web apps, research and writing, group leadership
+5. **Projects** - CyberNexus RPG, Candy Courier, EvenFold Finance, MyPortfolio, PresyoWise, Barangay Bagsakan
+6. **Skill library** - useful skills with copy, download and zip buttons
+
+## Skill library
+
+| Skill | Type | What it&#x27;s for | Files |
+|---|---|---|---|
+| `frontend-design` | Design | Pushes web UI away from the generic AI look: picks a clear visual direction, typography and layout before coding. Good for MyPortfolio and EvenFold. | [SKILL.md](library/frontend-design-SKILL.md) · [zip](library/frontend-design.zip) |
+| `webapp-testing` | Dev | Lets Claude open your local web app in Playwright, click through it, take screenshots and read console errors. | [SKILL.md](library/webapp-testing-SKILL.md) · [zip](library/webapp-testing.zip) |
+| `web-artifacts-builder` | Dev | Builds bigger multi-component HTML artifacts with React, Tailwind and shadcn/ui. | [SKILL.md](library/web-artifacts-builder-SKILL.md) · [zip](library/web-artifacts-builder.zip) |
+| `mcp-builder` | Dev | Step-by-step guide to building your own MCP connector, so Claude can talk to an app or API you choose. | [SKILL.md](library/mcp-builder-SKILL.md) · [zip](library/mcp-builder.zip) |
+| `claude-api` | Dev | Reference for building with the Claude API and SDKs: model names, tool use, streaming, caching. | [SKILL.md](library/claude-api-SKILL.md) · [zip](library/claude-api.zip) |
+| `skill-creator` | Skills | Write, test and improve your own skills. You already used it for Instagram Story Album. | [SKILL.md](library/skill-creator-SKILL.md) · [zip](library/skill-creator.zip) |
+| `discernment-nudge` | Thinking | After advice or a draft you&#x27;ll act on, Claude adds a short prompt to check assumptions. Fits your &#x27;accuracy first&#x27; style. | [SKILL.md](library/discernment-nudge-SKILL.md) · [zip](library/discernment-nudge.zip) |
+| `canvas-design` | Design | Makes posters and static visual pieces as PNG or PDF, guided by a written design philosophy. Comes with fonts. | [SKILL.md](library/canvas-design-SKILL.md) · [zip](library/canvas-design.zip) |
+| `theme-factory` | Design | 10 ready colour-and-font themes to apply to slides, docs or landing pages for a consistent look. | [SKILL.md](library/theme-factory-SKILL.md) · [zip](library/theme-factory.zip) |
+| `algorithmic-art` | Creative | Generative art with p5.js: seeded randomness and sliders to explore variations. | [SKILL.md](library/algorithmic-art-SKILL.md) · [zip](library/algorithmic-art.zip) |
+| `docx` | Documents | Create and edit Word files, including tracked changes. Already built into Claude; here for reference. | [SKILL.md](library/docx-SKILL.md) · [zip](library/docx.zip) |
+| `pdf` | Documents | Read, merge, split, fill forms and make PDFs. Already built into Claude. | [SKILL.md](library/pdf-SKILL.md) · [zip](library/pdf.zip) |
+| `pptx` | Documents | Create and edit PowerPoint decks from templates or scratch. Already built into Claude. | [SKILL.md](library/pptx-SKILL.md) · [zip](library/pptx.zip) |
+| `xlsx` | Documents | Spreadsheets with formulas, formatting and charts. Already built into Claude. | [SKILL.md](library/xlsx-SKILL.md) · [zip](library/xlsx.zip) |
+
+### How to add a skill to Claude
+
+1. Download the **full skill .zip** (SKILL.md alone is only enough for skills with no extra files).
+2. In Claude, open **Customize &gt; Skills**, click **+**, then **Create skill &gt; Upload a skill**, and pick the zip. ([Claude help: Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude); menus can change.)
+3. For Claude Code, unzip the folder into `~/.claude/skills/`.
+
+## Credits and license
+
+The skill-library files are copied unchanged from [anthropics/skills](https://github.com/anthropics/skills) (commit `c82f95b`, Dec 2026) and are licensed under the
+[Apache License 2.0](library/LICENSE-Apache-2.0.txt); each zip includes its own `LICENSE.txt`. Short descriptions on the page are my own.
+Everything else on this page © 2026 Victor Tarra.
+</pre>
+  </div>
+</div></main>
+<footer class="sitefoot"><span>&copy; 2026 Victor Tarra</span><span>Updated Dec 14, 2026 &middot; <a href="../">Back to portfolio</a></span></footer>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.querySelector('.toast');
+function say(t){ toast.textContent = t; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(()=>toast.classList.remove('show'), 2500); }
+async function text(u){ const r = await fetch(u); if(!r.ok) throw new Error(r.status); return r.text(); }
+async function copy(t){
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+  const a = document.createElement('textarea'); a.value = t; a.style.position='fixed'; a.style.opacity='0';
+  document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove();
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const lbl = b.querySelector('span'), old = lbl.textContent;
+  try { await copy(await text(b.dataset.copy)); b.classList.add('done'); lbl.textContent = 'Copied'; say('Copied to clipboard'); }
+  catch(e) { say('Copy failed. Use Download instead.'); }
+  setTimeout(()=>{ b.classList.remove('done'); lbl.textContent = old; }, 2000);
+}));
+document.querySelectorAll('details[data-src]').forEach(d => d.addEventListener('toggle', async () => {
+  if (!d.open || d.dataset.done) return; const pre = d.querySelector('pre');
+  try { pre.textContent = await text(d.dataset.src); d.dataset.done = 1; } catch(e) { pre.textContent = 'Could not load preview.'; }
+}));
+const fb = document.querySelectorAll('.filters button');
+fb.forEach(b => b.addEventListener('click', () => {
+  fb.forEach(x => x.setAttribute('aria-pressed', x === b)); const f = b.dataset.f;
+  document.querySelectorAll('.lib').forEach(c => { c.style.display = (f==='all' || c.querySelector('.tag').textContent===f) ? '' : 'none'; });
+}));
+</script></body></html>
