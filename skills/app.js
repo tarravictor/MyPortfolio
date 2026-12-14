@@ -22,7 +22,7 @@ $('.close').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(location.hash.startsWith('#skill-'))history.replaceState(null,'',location.pathname+location.search)});
 async function open_(r,push=true){const n=r.dataset.name,md=`library/${n}-SKILL.md`;
- $('#di').replaceChildren($('.ico svg',r).cloneNode(true));$('#dt').textContent=n;$('#dc').textContent=r.dataset.cat;$('#dw').textContent=$('.ds',r).textContent.trim();
+ d.className=[...r.classList].find(c=>c.startsWith('c-'))||'';$('#di').replaceChildren($('.ico svg',r).cloneNode(true));$('#dt').textContent=n;$('#dc').textContent=r.dataset.cat;$('#dw').textContent=$('.ds',r).textContent.trim();
  $('#dz').href=`library/${n}.zip`;$('#dz span').textContent=`Download skill (.zip, ${r.dataset.zsize})`;
  $('#dm').href=md;$('#ds').href=r.dataset.src;
  $('#dmeta').textContent=`SKILL.md, ${r.dataset.kb} KB. From ${r.dataset.from}. Zip SHA-256: ${r.dataset.sha}`;
