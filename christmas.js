@@ -18,6 +18,17 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.js-xmas-year').forEach(function (el) { el.textContent = season; });
+    var today = new Date(d.getFullYear(), m, day), msg = '', count = '';
+    if (m === 11 && day < 25) {
+      var left = Math.round((new Date(season, 11, 25) - today) / 864e5);
+      msg = 'Merry Christmas · ' + season; count = left === 1 ? '1 day to go' : left + ' days to go';
+    } else if (m === 11 && day === 25) { msg = 'Merry Christmas · ' + season; count = 'It’s today!'; }
+    else if (m === 11) {
+      var nl = Math.round((new Date(season + 1, 0, 1) - today) / 864e5);
+      msg = 'Happy holidays · ' + season; count = nl === 1 ? '1 day to ' + (season + 1) : nl + ' days to ' + (season + 1);
+    } else { msg = 'Happy New Year · ' + (season + 1); }
+    document.querySelectorAll('.js-xmas-msg').forEach(function (el) { el.textContent = msg; });
+    document.querySelectorAll('.js-xmas-count').forEach(function (el) { el.textContent = count; el.hidden = !count; });
 
     var canvas = document.createElement('canvas');
     canvas.className = 'snow'; canvas.setAttribute('aria-hidden', 'true');

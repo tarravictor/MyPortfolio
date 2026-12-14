@@ -97,6 +97,62 @@ html.xmas .rail-snow { display: none; }
 /* footer greeting */
 html.xmas .xmas-note { display: block; margin-top: 10px; color: var(--red); font-weight: 600; }
 
+
+
+/* ---------- more Christmas ---------- */
+/* countdown chip next to the greeting */
+html.xmas .xmas-count {
+  margin-left: 6px; padding: 3px 10px 1px; border-radius: 99px; font-size: 12.5px; letter-spacing: .03em;
+  background: color-mix(in srgb, var(--red) 12%, transparent); border: 1px solid color-mix(in srgb, var(--red) 35%, transparent);
+}
+html.xmas .xmas-count[hidden] { display: none; }
+
+/* light garland hanging across the top of the hero */
+html.xmas .hero { position: relative; }
+html.xmas .xmas-garland { display: block; position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 60px; pointer-events: none; }
+@media (min-width: 1000px) { html.xmas .xmas-garland { left: -24px; width: calc(100% + 48px); top: 8px; } }
+.xmas-garland .wire { fill: none; stroke: color-mix(in srgb, var(--ink) 55%, transparent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.xmas-garland rect { fill: #6B7280; }
+.xmas-garland .br ellipse { fill: var(--red); }
+.xmas-garland .bg ellipse { fill: #2FA36B; }
+.xmas-garland .by ellipse { fill: var(--gold); }
+.xmas-garland .b { animation: xmas-bulb 1.8s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.37s); }
+@keyframes xmas-bulb { from { opacity: .45; } to { opacity: 1; } }
+
+/* Santa hat on the portrait */
+html.xmas .xmas-hat {
+  display: block; position: absolute; z-index: 3; width: 50%; left: 23%; top: -7.5%;
+  transform: rotate(-12deg); pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
+}
+html.xmas .xmas-hat svg { display: block; width: 100%; height: auto; }
+
+/* holly next to each section title */
+html.xmas .station h2::after {
+  content: ""; display: inline-block; width: 30px; height: 21px; margin-left: 8px; vertical-align: -2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 28'%3E%3Cpath d='M19 15C14 6 6 4 2 7c3 1 3 4 1 6 3 0 5 2 4 5 4-2 8-2 12-3Z' fill='%231D6A48'/%3E%3Cpath d='M21 15c5-9 13-11 17-8-3 1-3 4-1 6-3 0-5 2-4 5-4-2-8-2-12-3Z' fill='%23278A5E'/%3E%3Ccircle cx='17' cy='18' r='4' fill='%23C0342B'/%3E%3Ccircle cx='24' cy='18' r='4' fill='%23D9443A'/%3E%3Ccircle cx='20.5' cy='22.5' r='4' fill='%23B32D25'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* snow piled on the contact box */
+html.xmas .station.contact { position: relative; }
+html.xmas .station.contact::before {
+  content: ""; position: absolute; left: -2px; right: -2px; top: -12px; height: 26px; pointer-events: none;
+  background:
+    radial-gradient(14px 12px at 14px 14px, #fff 98%, transparent) 0 0 / 28px 26px repeat-x,
+    linear-gradient(#fff, #fff) 0 13px / 100% 13px no-repeat;
+  border-radius: 12px 12px 0 0; filter: drop-shadow(0 2px 0 rgba(0,0,0,.06));
+}
+
+/* project course badges alternate red and green */
+html.xmas .project:nth-of-type(odd) .code { background: var(--red); color: #fff; }
+html.xmas[data-theme="dark"] .project:nth-of-type(odd) .code { color: #0E131C; }
+
+/* little tree in the footer */
+html.xmas .xmas-note { display: flex; align-items: center; gap: 10px; }
+.xmas-tree { flex: none; width: 34px; height: 40px; color: #1D6A48; }
+
 @media (prefers-reduced-motion: reduce) {
-  html.xmas .route-track::after { animation: none; opacity: 1; }
+  html.xmas .route-track::after, .xmas-garland .b { animation: none; opacity: 1; }
+}
+@media (prefers-color-scheme: dark) {
+  html.xmas:not([data-theme="light"]) .project:nth-of-type(odd) .code { color: #0E131C; }
 }
