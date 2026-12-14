@@ -108,6 +108,22 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 .readme h3 { display: flex; gap: 8px; align-items: center; color: #F1F0FF; font-size: 11pt; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px); background: #16A34A; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 9.5pt; font-weight: 600; transition: transform .2s; z-index: 9; }
 .toast.show { transform: translateX(-50%) translateY(0); }
+
+.lib { cursor: pointer; }
+.lib:focus-visible { outline: 2px solid #A5B4FC; outline-offset: 2px; }
+.openhint { display: flex; gap: 5px; align-items: center; font-size: 8pt; color: #8B8FA8; margin-top: 8px; }
+.libtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.libtop .filters { margin: 0; }
+dialog.sk { margin: auto; border: 1px solid #2F2E52; border-radius: 18px; background: #0F0F1A; color: #E4E4F0; padding: 0; width: min(860px, 94vw); max-height: 90vh; overflow: hidden; }
+dialog.sk::backdrop { background: rgba(3,3,10,.75); backdrop-filter: blur(3px); }
+dialog.sk .dh { display: flex; gap: 12px; align-items: center; padding: 18px 20px 12px; border-bottom: 1px solid #25253B; }
+dialog.sk .dh h3 { font: 600 14pt Poppins, sans-serif; color: #F1F0FF; }
+dialog.sk .dh .x { margin-left: auto; background: #1C1B33; border: 1px solid #2F2E52; color: #C7D2FE; border-radius: 10px; width: 36px; height: 36px; cursor: pointer; font-size: 16pt; line-height: 1; }
+dialog.sk .db { padding: 14px 20px 18px; overflow: auto; max-height: calc(90vh - 80px); }
+dialog.sk .db p { color: #A9ADC4; font-size: 9.5pt; line-height: 1.5; }
+dialog.sk pre { max-height: none; margin-top: 12px; }
+dialog.sk .fl { font-size: 8.5pt; color: #8B8FA8; margin-top: 12px; }
+dialog.sk .fl code { color: #C7D2FE; }
 @media (max-width: 760px) {
   .hero { padding: 40px 20px 52px; } .hero h1 { font-size: 26pt; }
   .who { flex-wrap: wrap; gap: 10px; }
@@ -1465,9 +1481,27 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
   <path d="m7.5 4.27 9 5.15" />
 </svg>
 <h2>Useful skills you can add</h2></div><p class="secsub">Real skills from Anthropic&rsquo;s public library. Copy the SKILL.md, download it, or grab the full folder as a .zip.</p></div></div>
-  <div class="filters" role="group" aria-label="Filter skills"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Creative">Creative</button><button aria-pressed="false" data-f="Design">Design</button><button aria-pressed="false" data-f="Dev">Dev</button><button aria-pressed="false" data-f="Documents">Documents</button><button aria-pressed="false" data-f="Skills">Skills</button><button aria-pressed="false" data-f="Thinking">Thinking</button></div>
+  <div class="libtop"><div class="filters" role="group" aria-label="Filter skills"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="Creative">Creative</button><button aria-pressed="false" data-f="Design">Design</button><button aria-pressed="false" data-f="Dev">Dev</button><button aria-pressed="false" data-f="Documents">Documents</button><button aria-pressed="false" data-f="Skills">Skills</button><button aria-pressed="false" data-f="Thinking">Thinking</button></div><a class="act primary" href="library/all-skills.zip" download>
+<svg
+  class="lucide lucide-package"
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" />
+</svg>
+<span>Download all 14 (4.3 MB)</span></a></div>
   <div class="libgrid">
-    <article class="lib card">
+    <article class="lib card" id="skill-frontend-design" data-name="frontend-design" data-cat="Design" data-col="#F0624D" data-kb="9.2" tabindex="0" role="button" aria-label="Open frontend-design skill">
       <div class="ico" style="background:#F0624D">
 <svg
   class="lucide lucide-palette"
@@ -1490,7 +1524,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>frontend-design</h3><span class="tag t-indigo">Design</span></div>
-        <p>Pushes web UI away from the generic AI look: picks a clear visual direction, typography and layout before coding. Good for MyPortfolio and EvenFold.</p>
+        <p class="why">Pushes web UI away from the generic AI look: picks a clear visual direction, typography and layout before coding. Good for MyPortfolio and EvenFold.</p>
         
         <div class="actions">
           <button class="act" data-copy="library/frontend-design-SKILL.md">
@@ -1569,10 +1603,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/frontend-design-SKILL.md"><summary>Preview SKILL.md <span class="kb">9.2 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 9.2 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-webapp-testing" data-name="webapp-testing" data-cat="Dev" data-col="#0E9F8E" data-kb="3.8" tabindex="0" role="button" aria-label="Open webapp-testing skill">
       <div class="ico" style="background:#0E9F8E">
 <svg
   class="lucide lucide-monitor"
@@ -1593,7 +1646,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>webapp-testing</h3><span class="tag t-indigo">Dev</span></div>
-        <p>Lets Claude open your local web app in Playwright, click through it, take screenshots and read console errors.</p>
+        <p class="why">Lets Claude open your local web app in Playwright, click through it, take screenshots and read console errors.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -1689,10 +1742,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/webapp-testing-SKILL.md"><summary>Preview SKILL.md <span class="kb">3.8 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 3.8 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-web-artifacts-builder" data-name="web-artifacts-builder" data-cat="Dev" data-col="#2563EB" data-kb="3.0" tabindex="0" role="button" aria-label="Open web-artifacts-builder skill">
       <div class="ico" style="background:#2563EB">
 <svg
   class="lucide lucide-layout-template"
@@ -1713,7 +1785,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>web-artifacts-builder</h3><span class="tag t-indigo">Dev</span></div>
-        <p>Builds bigger multi-component HTML artifacts with React, Tailwind and shadcn/ui.</p>
+        <p class="why">Builds bigger multi-component HTML artifacts with React, Tailwind and shadcn/ui.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -1809,10 +1881,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/web-artifacts-builder-SKILL.md"><summary>Preview SKILL.md <span class="kb">3.0 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 3.0 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-mcp-builder" data-name="mcp-builder" data-cat="Dev" data-col="#7C3AED" data-kb="10.9" tabindex="0" role="button" aria-label="Open mcp-builder skill">
       <div class="ico" style="background:#7C3AED">
 <svg
   class="lucide lucide-puzzle"
@@ -1831,7 +1922,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>mcp-builder</h3><span class="tag t-indigo">Dev</span></div>
-        <p>Step-by-step guide to building your own MCP connector, so Claude can talk to an app or API you choose.</p>
+        <p class="why">Step-by-step guide to building your own MCP connector, so Claude can talk to an app or API you choose.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -1927,10 +2018,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/mcp-builder-SKILL.md"><summary>Preview SKILL.md <span class="kb">10.9 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 10.9 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-claude-api" data-name="claude-api" data-cat="Dev" data-col="#475569" data-kb="112.3" tabindex="0" role="button" aria-label="Open claude-api skill">
       <div class="ico" style="background:#475569">
 <svg
   class="lucide lucide-code-xml"
@@ -1951,7 +2061,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>claude-api</h3><span class="tag t-indigo">Dev</span></div>
-        <p>Reference for building with the Claude API and SDKs: model names, tool use, streaming, caching.</p>
+        <p class="why">Reference for building with the Claude API and SDKs: model names, tool use, streaming, caching.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2047,10 +2157,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/claude-api-SKILL.md"><summary>Preview SKILL.md <span class="kb">112.3 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 112.3 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-skill-creator" data-name="skill-creator" data-cat="Skills" data-col="#0E9F8E" data-kb="32.4" tabindex="0" role="button" aria-label="Open skill-creator skill">
       <div class="ico" style="background:#0E9F8E">
 <svg
   class="lucide lucide-hammer"
@@ -2071,7 +2200,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>skill-creator</h3><span class="tag t-indigo">Skills</span></div>
-        <p>Write, test and improve your own skills. You already used it for Instagram Story Album.</p>
+        <p class="why">Write, test and improve your own skills. You already used it for Instagram Story Album.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2167,10 +2296,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/skill-creator-SKILL.md"><summary>Preview SKILL.md <span class="kb">32.4 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 32.4 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-discernment-nudge" data-name="discernment-nudge" data-cat="Thinking" data-col="#E09B12" data-kb="10.3" tabindex="0" role="button" aria-label="Open discernment-nudge skill">
       <div class="ico" style="background:#E09B12">
 <svg
   class="lucide lucide-lightbulb"
@@ -2191,7 +2339,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>discernment-nudge</h3><span class="tag t-indigo">Thinking</span></div>
-        <p>After advice or a draft you'll act on, Claude adds a short prompt to check assumptions. Fits your 'accuracy first' style.</p>
+        <p class="why">After advice or a draft you'll act on, Claude adds a short prompt to check assumptions. Fits your 'accuracy first' style.</p>
         
         <div class="actions">
           <button class="act" data-copy="library/discernment-nudge-SKILL.md">
@@ -2270,10 +2418,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/discernment-nudge-SKILL.md"><summary>Preview SKILL.md <span class="kb">10.3 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 10.3 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-canvas-design" data-name="canvas-design" data-cat="Design" data-col="#D9467A" data-kb="11.7" tabindex="0" role="button" aria-label="Open canvas-design skill">
       <div class="ico" style="background:#D9467A">
 <svg
   class="lucide lucide-images"
@@ -2295,7 +2462,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>canvas-design</h3><span class="tag t-indigo">Design</span></div>
-        <p>Makes posters and static visual pieces as PNG or PDF, guided by a written design philosophy. Comes with fonts.</p>
+        <p class="why">Makes posters and static visual pieces as PNG or PDF, guided by a written design philosophy. Comes with fonts.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2391,10 +2558,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/canvas-design-SKILL.md"><summary>Preview SKILL.md <span class="kb">11.7 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 11.7 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-theme-factory" data-name="theme-factory" data-cat="Design" data-col="#4338CA" data-kb="3.1" tabindex="0" role="button" aria-label="Open theme-factory skill">
       <div class="ico" style="background:#4338CA">
 <svg
   class="lucide lucide-layers"
@@ -2415,7 +2601,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>theme-factory</h3><span class="tag t-indigo">Design</span></div>
-        <p>10 ready colour-and-font themes to apply to slides, docs or landing pages for a consistent look.</p>
+        <p class="why">10 ready colour-and-font themes to apply to slides, docs or landing pages for a consistent look.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2511,10 +2697,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/theme-factory-SKILL.md"><summary>Preview SKILL.md <span class="kb">3.1 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 3.1 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-algorithmic-art" data-name="algorithmic-art" data-cat="Creative" data-col="#F0624D" data-kb="19.3" tabindex="0" role="button" aria-label="Open algorithmic-art skill">
       <div class="ico" style="background:#F0624D">
 <svg
   class="lucide lucide-sparkles"
@@ -2537,7 +2742,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>algorithmic-art</h3><span class="tag t-indigo">Creative</span></div>
-        <p>Generative art with p5.js: seeded randomness and sliders to explore variations.</p>
+        <p class="why">Generative art with p5.js: seeded randomness and sliders to explore variations.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2633,10 +2838,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/algorithmic-art-SKILL.md"><summary>Preview SKILL.md <span class="kb">19.3 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 19.3 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-docx" data-name="docx" data-cat="Documents" data-col="#2563EB" data-kb="7.3" tabindex="0" role="button" aria-label="Open docx skill">
       <div class="ico" style="background:#2563EB">
 <svg
   class="lucide lucide-file-type"
@@ -2659,7 +2883,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>docx</h3><span class="tag t-indigo">Documents</span></div>
-        <p>Create and edit Word files, including tracked changes. Already built into Claude; here for reference.</p>
+        <p class="why">Create and edit Word files, including tracked changes. Already built into Claude; here for reference.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2755,10 +2979,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/docx-SKILL.md"><summary>Preview SKILL.md <span class="kb">7.3 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 7.3 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-pdf" data-name="pdf" data-cat="Documents" data-col="#DC2626" data-kb="7.9" tabindex="0" role="button" aria-label="Open pdf skill">
       <div class="ico" style="background:#DC2626">
 <svg
   class="lucide lucide-file-text"
@@ -2781,7 +3024,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>pdf</h3><span class="tag t-indigo">Documents</span></div>
-        <p>Read, merge, split, fill forms and make PDFs. Already built into Claude.</p>
+        <p class="why">Read, merge, split, fill forms and make PDFs. Already built into Claude.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2877,10 +3120,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/pdf-SKILL.md"><summary>Preview SKILL.md <span class="kb">7.9 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 7.9 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-pptx" data-name="pptx" data-cat="Documents" data-col="#F0624D" data-kb="27.7" tabindex="0" role="button" aria-label="Open pptx skill">
       <div class="ico" style="background:#F0624D">
 <svg
   class="lucide lucide-presentation"
@@ -2901,7 +3163,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>pptx</h3><span class="tag t-indigo">Documents</span></div>
-        <p>Create and edit PowerPoint decks from templates or scratch. Already built into Claude.</p>
+        <p class="why">Create and edit PowerPoint decks from templates or scratch. Already built into Claude.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -2997,10 +3259,29 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/pptx-SKILL.md"><summary>Preview SKILL.md <span class="kb">27.7 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 27.7 KB</span></div>
       </div>
     </article>
-    <article class="lib card">
+    <article class="lib card" id="skill-xlsx" data-name="xlsx" data-cat="Documents" data-col="#16A34A" data-kb="9.5" tabindex="0" role="button" aria-label="Open xlsx skill">
       <div class="ico" style="background:#16A34A">
 <svg
   class="lucide lucide-sheet"
@@ -3023,7 +3304,7 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </div>
       <div class="cbody">
         <div class="chead"><h3>xlsx</h3><span class="tag t-indigo">Documents</span></div>
-        <p>Spreadsheets with formulas, formatting and charts. Already built into Claude.</p>
+        <p class="why">Spreadsheets with formulas, formatting and charts. Already built into Claude.</p>
         <div class="warn">
 <svg
   class="lucide lucide-info"
@@ -3119,7 +3400,26 @@ pre { margin-top: 8px; max-height: 320px; overflow: auto; background: #0A0A14; b
 </svg>
 <span>Source</span></a>
         </div>
-        <details data-src="library/xlsx-SKILL.md"><summary>Preview SKILL.md <span class="kb">9.5 KB</span></summary><pre>Loading…</pre></details>
+        <div class="openhint">
+<svg
+  class="lucide lucide-mouse-pointer-click"
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#8B8FA8"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14 4.1 12 6" />
+  <path d="m5.1 8-2.9-.8" />
+  <path d="m6 12-1.9 2" />
+  <path d="M7.2 2.2 8 5.1" />
+  <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" />
+</svg>
+ Click to open the full skill <span class="kb">· 9.5 KB</span></div>
       </div>
     </article></div>
   <p class="credit">Files copied unchanged from <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">anthropics/skills</a> (commit c82f95b), licensed under the <a href="library/LICENSE-Apache-2.0.txt">Apache License 2.0</a>. The short descriptions are mine. Built-in ones (docx, pdf, pptx, xlsx) are already in Claude, so you only need them for Claude Code or the API.</p>
@@ -3217,9 +3517,11 @@ A page about the skills I made and used with Claude, plus a library of useful sk
 3. **Built-in skills and tools I used** - Skill Creator, Word, PowerPoint, PDF, Google Sheets, computer use
 4. **Abilities I built** - programming, systems analysis, UI/UX, web apps, research and writing, group leadership
 5. **Projects** - CyberNexus RPG, Candy Courier, EvenFold Finance, MyPortfolio, PresyoWise, Barangay Bagsakan
-6. **Skill library** - useful skills with copy, download and zip buttons
+6. **Skill library** - click a skill to open it, copy the whole SKILL.md, or download the skill
 
 ## Skill library
+
+Click any skill on the page to open it, read the full SKILL.md, copy all of it, or download it. Want everything? Get [all-skills.zip](library/all-skills.zip).
 
 | Skill | Type | What it&#x27;s for | Files |
 |---|---|---|---|
@@ -3273,6 +3575,38 @@ document.querySelectorAll('details[data-src]').forEach(d => d.addEventListener('
   if (!d.open || d.dataset.done) return; const pre = d.querySelector('pre');
   try { pre.textContent = await text(d.dataset.src); d.dataset.done = 1; } catch(e) { pre.textContent = 'Could not load preview.'; }
 }));
+
+const dlg = document.createElement('dialog'); dlg.className = 'sk'; dlg.setAttribute('aria-labelledby','skt');
+dlg.innerHTML = '<div class="dh"><div class="ico" id="ski"></div><div><h3 id="skt"></h3><span class="tag t-indigo" id="skc"></span></div><button class="x" aria-label="Close">&times;</button></div><div class="db"><p id="skw"></p><div id="skn"></div><div class="actions" id="ska"></div><div class="fl" id="skf"></div><pre id="skp">Loading…</pre></div>';
+document.body.appendChild(dlg);
+const $ = id => dlg.querySelector('#'+id);
+dlg.querySelector('.x').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { if (location.hash.startsWith('#skill-')) history.replaceState(null,'',location.pathname); });
+async function openSkill(card, push=true){
+  const n = card.dataset.name, md = `library/${n}-SKILL.md`, zip = `library/${n}.zip`;
+  $('ski').style.background = card.dataset.col; $('ski').innerHTML = card.querySelector('.ico').innerHTML;
+  $('skt').textContent = n; $('skc').textContent = card.dataset.cat;
+  $('skw').textContent = card.querySelector('.why').textContent;
+  const w = card.querySelector('.warn'); $('skn').innerHTML = w ? w.outerHTML : '';
+  $('ska').innerHTML = `<a class="act primary" href="${zip}" download>Download skill (.zip)</a>
+    <button class="act" id="cpall">Copy everything</button>
+    <a class="act" href="${md}" download="SKILL.md">Download SKILL.md</a>
+    <a class="act ghost" href="https://github.com/anthropics/skills/tree/main/skills/${n}" target="_blank" rel="noopener">Source</a>`;
+  $('skf').innerHTML = `SKILL.md &middot; ${card.dataset.kb} KB &middot; full text below`;
+  $('skp').textContent = 'Loading…';
+  if (push) history.replaceState(null,'','#skill-'+n);
+  dlg.showModal(); dlg.querySelector('.db').scrollTop = 0;
+  let body = '';
+  try { body = await text(md); $('skp').textContent = body; } catch(e) { $('skp').textContent = 'Could not load SKILL.md. Use the download button.'; }
+  $('cpall').onclick = async () => { try { await copy(body || await text(md)); say('Whole SKILL.md copied'); } catch(e){ say('Copy failed. Use Download instead.'); } };
+}
+document.querySelectorAll('.lib').forEach(c => {
+  c.addEventListener('click', e => { if (e.target.closest('a,button')) return; openSkill(c); });
+  c.addEventListener('keydown', e => { if ((e.key==='Enter'||e.key===' ') && e.target===c) { e.preventDefault(); openSkill(c); } });
+});
+if (location.hash.startsWith('#skill-')) { const c = document.querySelector(location.hash); if (c) openSkill(c, false); }
+
 const fb = document.querySelectorAll('.filters button');
 fb.forEach(b => b.addEventListener('click', () => {
   fb.forEach(x => x.setAttribute('aria-pressed', x === b)); const f = b.dataset.f;

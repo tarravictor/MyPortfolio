@@ -12,9 +12,11 @@ A page about the skills I made and used with Claude, plus a library of useful sk
 3. **Built-in skills and tools I used** - Skill Creator, Word, PowerPoint, PDF, Google Sheets, computer use
 4. **Abilities I built** - programming, systems analysis, UI/UX, web apps, research and writing, group leadership
 5. **Projects** - CyberNexus RPG, Candy Courier, EvenFold Finance, MyPortfolio, PresyoWise, Barangay Bagsakan
-6. **Skill library** - useful skills with copy, download and zip buttons
+6. **Skill library** - click a skill to open it, copy the whole SKILL.md, or download the skill
 
 ## Skill library
+
+Click any skill on the page to open it, read the full SKILL.md, copy all of it, or download it. Want everything? Get [all-skills.zip](library/all-skills.zip).
 
 | Skill | Type | What it's for | Files |
 |---|---|---|---|
