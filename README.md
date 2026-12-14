@@ -31,7 +31,7 @@
   ┃
   ◉  01  ABOUT         who I am, what I study
   ┃
-  ◉  02  PROJECTS      BeepAlerts.PH · TommyCo · APPDAET
+  ◉  02  PROJECTS      EvenFold · Claude Skills · Game of Life · PresyoWise · Barangay Bagsakan · BeepAlerts.PH · TommyCo · APPDAET
   ┃
   ◉  03  CREDENTIALS   education, certificates, GitHub
   ┃
