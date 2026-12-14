@@ -5,8 +5,8 @@ const toast=$('.toast');function say(t){toast.textContent=t;toast.classList.add(
 async function text(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.text()}
 async function copy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);
  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
-async function copyFrom(btn,url){const o=btn.textContent;try{await copy(await text(url));btn.textContent='Copied';btn.classList.add('ok');say('SKILL.md copied')}catch(e){say('Copy failed, use .md instead')}
- setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1500)}
+async function copyFrom(btn,url){const l=btn.querySelector('span')||btn,o=l.textContent;try{await copy(await text(url));l.textContent='Copied';btn.classList.add('ok');say('SKILL.md copied')}catch(e){say('Copy failed, use .md instead')}
+ setTimeout(()=>{l.textContent=o;btn.classList.remove('ok')},1500)}
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyFrom(b,b.dataset.copy)));
 const q=$('.search'),cnt=$('.count'),none=$('.none');let cur='all';
 function apply(){const t=q.value.toLowerCase().trim();let n=0;
@@ -22,8 +22,8 @@ $('.close').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(location.hash.startsWith('#skill-'))history.replaceState(null,'',location.pathname+location.search)});
 async function open_(r,push=true){const n=r.dataset.name,md=`library/${n}-SKILL.md`;
- $('#dt').textContent=n;$('#dc').textContent=r.dataset.cat;$('#dw').textContent=$('.ds',r).textContent.trim();
- $('#dz').href=`library/${n}.zip`;$('#dz').textContent=`Download skill (.zip, ${r.dataset.zsize})`;
+ $('#di').replaceChildren($('.ico svg',r).cloneNode(true));$('#dt').textContent=n;$('#dc').textContent=r.dataset.cat;$('#dw').textContent=$('.ds',r).textContent.trim();
+ $('#dz').href=`library/${n}.zip`;$('#dz span').textContent=`Download skill (.zip, ${r.dataset.zsize})`;
  $('#dm').href=md;$('#ds').href=r.dataset.src;
  $('#dmeta').textContent=`SKILL.md, ${r.dataset.kb} KB. From ${r.dataset.from}. Zip SHA-256: ${r.dataset.sha}`;
  const ex=r.dataset.extra;$('#dn').hidden=!ex;if(ex)$('#dn').textContent=`Also uses: ${ex}. Copying SKILL.md alone won't work, download the zip.`;
