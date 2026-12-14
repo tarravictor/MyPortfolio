@@ -1,19 +1,18 @@
 {
   "name": "Claude Skills · Victor Tarra",
   "short_name": "Claude Skills",
-  "description": "60 useful Claude skills to open, copy or download. Curated by Victor Tarra, Information Systems Undergraduate.",
+  "description": "60 Claude skills to read, copy or download. Picked by Victor Tarra, Information Systems Undergraduate.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#07070D",
-  "theme_color": "#07070D",
+  "background_color": "#0E131C",
+  "theme_color": "#0E131C",
   "lang": "en",
   "categories": [
     "productivity",
-    "developer",
-    "education"
+    "education",
+    "developer"
   ],
   "icons": [
     {
@@ -31,17 +30,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Download all skills",
-      "url": "library/all-skills.zip"
     }
   ]
 }
