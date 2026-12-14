@@ -4,6 +4,17 @@ Useful Claude skills you can open, copy or download.
 
 **Live page:** https://tarravictor.github.io/MyPortfolio/skills/
 
+Curated by **Victor Tarra**, Information Systems Undergraduate.
+
+## Install it as an app
+
+The page is a PWA (installable web app) and works offline after the first visit.
+
+- **Chrome / Edge (computer or Android):** click **Install app** in the top bar, or the install icon in the address bar.
+- **iPhone / iPad (Safari):** tap **Share**, then **Add to Home Screen**.
+
+Zip downloads still need an internet connection.
+
 ## Skill library
 
 Click any skill on the page to open it, read the full SKILL.md, copy all of it, or download it. Want everything? Get [all-skills.zip](library/all-skills.zip).
