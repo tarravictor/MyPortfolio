@@ -54,11 +54,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="christmas.css" />
+  <script src="christmas.js"></script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 4l3 2 3-2M9 20l3-2 3 2M3.5 10.6l3.4.4-1.4 3.1M20.5 13.4l-3.4-.4 1.4-3.1M3.5 13.4l3.4-.4-1.4-3.1M20.5 10.6l-3.4.4 1.4 3.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -69,6 +73,7 @@
   <header class="topbar">
     <a href="#top" class="mark" aria-label="Victor Tarra, back to top">VT</a>
     <span class="now-at" id="now-at" aria-hidden="true">Start</span>
+    <button type="button" class="theme-btn snow-btn js-snow xmas-only" aria-pressed="true" aria-label="Turn snow off"><svg class="ic"><use href="#i-snow"/></svg></button>
     <button type="button" class="theme-btn js-theme" aria-label="Switch to dark theme"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
   </header>
 
@@ -82,6 +87,7 @@
       <li><a href="#credentials" data-station="credentials"><span class="dot"></span><span class="label">Credentials</span></a></li>
       <li><a href="#contact" data-station="contact"><span class="dot"></span><span class="label">Contact</span></a></li>
     </ol>
+    <button type="button" class="rail-theme rail-snow js-snow xmas-only" aria-pressed="true" aria-label="Turn snow off"><span class="snow-label">Snow: on</span></button>
     <button type="button" class="rail-theme js-theme" aria-label="Switch to dark theme"><span class="theme-label">Dark theme</span></button>
   </nav>
 
@@ -89,6 +95,7 @@
 
     <section id="top" class="hero" aria-labelledby="name">
       <div class="hero-text">
+        <p class="xmas-greet xmas-only"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Merry Christmas · <span class="js-xmas-year">2026</span></p>
         <h1 id="name" class="hero-name"><span>Victor</span> <span>Tarra</span></h1>
         <p class="hero-lede">Information Systems student at De La Salle College of Saint Benilde, interested in web development, UI/UX, and system design.</p>
         <p class="actions">
@@ -98,6 +105,7 @@
       </div>
       <div class="portrait">
         <span class="portrait-ring" aria-hidden="true"></span>
+        <span class="xmas-bow xmas-only" aria-hidden="true"><svg viewBox="0 0 64 44"><path d="M32 22C24 8 8 4 6 14s12 16 26 8Zm0 0c8-14 24-18 26-8s-12 16-26 8Z" fill="currentColor"/><path d="M29 24 20 42l7-3 4 5 1-20Zm6 0 9 18-7-3-4 5-1-20Z" fill="currentColor" opacity=".85"/><circle cx="32" cy="22" r="5" fill="currentColor"/><circle cx="30.5" cy="20.5" r="1.6" fill="#fff" opacity=".45"/></svg></span>
         <div class="portrait-clip">
           <picture>
             <source type="image/webp" srcset="portrait-cutout-560.webp 560w, portrait-cutout.webp 900w" sizes="(min-width: 1000px) 400px, (min-width: 760px) 40vw, 80vw" />
@@ -408,6 +416,7 @@
       <div class="footer-id">
         <p class="footer-name">Victor Tarra</p>
         <p>Information Systems student, De La Salle–College of Saint Benilde</p>
+        <p class="xmas-note xmas-only">Merry Christmas and a happy New Year! Thanks for stopping by.</p>
       </div>
       <nav class="footer-col" aria-label="Footer">
         <p class="footer-head">On this page</p>
