@@ -121,10 +121,10 @@ html.xmas .xmas-garland { display: block; position: absolute; left: 0; right: 0;
 
 /* Santa hat on the portrait */
 html.xmas .xmas-hat {
-  display: block; position: absolute; z-index: 3; width: 50%; left: 23%; top: -7.5%;
-  transform: rotate(-12deg); pointer-events: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18));
+  display: block; position: absolute; z-index: 3; width: 56%; left: 21%; top: -6%;
+  transform: rotate(-10deg); pointer-events: none;
 }
-html.xmas .xmas-hat svg { display: block; width: 100%; height: auto; }
+html.xmas .xmas-hat img { display: block; width: 100%; height: auto; }
 
 /* holly next to each section title */
 html.xmas .station h2::after {
