@@ -22,7 +22,7 @@ $('.close').onclick=()=>d.close();
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(location.hash.startsWith('#skill-'))history.replaceState(null,'',location.pathname+location.search)});
 async function open_(r,push=true){const n=r.dataset.name,md=`library/${n}-SKILL.md`;
- $('#dt').textContent=n;$('#dc').textContent=r.dataset.cat;$('#dw').textContent=$('.ds',r).firstChild.textContent.trim();
+ $('#dt').textContent=n;$('#dc').textContent=r.dataset.cat;$('#dw').textContent=$('.ds',r).textContent.trim();
  $('#dz').href=`library/${n}.zip`;$('#dz').textContent=`Download skill (.zip, ${r.dataset.zsize})`;
  $('#dm').href=md;$('#ds').href=r.dataset.src;
  $('#dmeta').textContent=`SKILL.md, ${r.dataset.kb} KB. From ${r.dataset.from}. Zip SHA-256: ${r.dataset.sha}`;
@@ -31,7 +31,7 @@ async function open_(r,push=true){const n=r.dataset.name,md=`library/${n}-SKILL.
  d.showModal();$('.dbody').scrollTop=0;
  try{pre.textContent=await text(md)}catch(e){pre.textContent="Couldn't load SKILL.md. If you're offline, open it once while online first."}
  $('#dcopy').onclick=()=>copyFrom($('#dcopy'),md)}
-$$('.row .nm').forEach(b=>b.addEventListener('click',()=>open_(b.closest('.row'))));
+$$('.row').forEach(r=>r.addEventListener('click',e=>{if(e.target.closest('.ac'))return;open_(r)}));
 if(location.hash.startsWith('#skill-')){const r=document.getElementById(location.hash.slice(1));if(r)open_(r,false)}
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let dp=null;const ib=$('#install');const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
