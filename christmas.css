@@ -32,12 +32,12 @@ html.xmas .hero-name span:last-child::after { background: var(--red); }
 /* current station in red */
 html.xmas .route a.active .dot { border-color: var(--red); }
 
-/* Santa hat on the portrait */
-html.xmas .xmas-hat {
-  display: block; position: absolute; z-index: 3; width: 50%; left: 23%; top: -7.5%;
-  transform: rotate(-10deg); pointer-events: none;
+/* sleigh on the portrait */
+html.xmas .xmas-sleigh {
+  display: block; position: absolute; z-index: 3; width: 46%; left: -9%; bottom: 3%;
+  transform: rotate(-8deg); pointer-events: none;
 }
-html.xmas .xmas-hat img { display: block; width: 100%; height: auto; }
+html.xmas .xmas-sleigh img { display: block; width: 100%; height: auto; }
 
 /* snow toggle: top bar on phones, under the rail on desktop */
 html.xmas .snow-btn { display: grid; }
