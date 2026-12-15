@@ -40,13 +40,13 @@
       W = innerWidth; H = innerHeight;
       canvas.width = W * dpr; canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(70, W * H / 20000));
+      var n = Math.round(Math.min(40, W * H / 30000));
       while (flakes.length < n) flakes.push(make(true));
       flakes.length = n;
     }
     function make(anywhere) {
-      return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: 1 + Math.random() * 2.4,
-               s: .35 + Math.random() * .9, w: Math.random() * Math.PI * 2, a: .3 + Math.random() * .45 };
+      return { x: Math.random() * W, y: anywhere ? Math.random() * H : -6, r: .8 + Math.random() * 1.6,
+               s: .3 + Math.random() * .6, w: Math.random() * Math.PI * 2, a: .25 + Math.random() * .4 };
     }
     function colour() { return getComputedStyle(root).getPropertyValue('--snow').trim() || '#fff'; }
     function frame() {
