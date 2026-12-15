@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="christmas.css" />
   <script src="christmas.js"></script>
   <script src="script.js" defer></script>
+  <script src="certs.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -332,13 +333,13 @@
               <td class="c-name"><img src="tesda-logo.png" alt="" loading="lazy" width="28" height="28" />Fundamentals of Artificial Intelligence</td>
               <td class="c-org">TESDA Online Program</td>
               <td class="c-date">Dec 2026</td>
-              <td class="c-link"><a href="tesda-ai-certificate.jpg" target="_blank" rel="noopener" aria-label="View Fundamentals of Artificial Intelligence certificate">View</a></td>
+              <td class="c-link"><button type="button" class="c-view js-cert" data-cert="ai" aria-label="View Fundamentals of Artificial Intelligence certificate">View</button></td>
             </tr>
             <tr>
               <td class="c-name"><img src="tesda-logo.png" alt="" loading="lazy" width="28" height="28" />National Certificate II in Computer Systems Servicing</td>
               <td class="c-org">TESDA</td>
               <td class="c-date">Mar 2025<span> valid until Mar 2030</span></td>
-              <td class="c-link"><a href="https://t2mis.tesda.gov.ph/Learners/S/770052006700780058007600450079003900550037006C00720079007100320031006800420035002B007700710030006400460075007A0074004F0064004900770078006500450046006200630058005A0075006B003D00" target="_blank" rel="noopener noreferrer" aria-label="Verify National Certificate II on TESDA">Verify</a></td>
+              <td class="c-link"><button type="button" class="c-view js-cert" data-cert="nc2" aria-label="View National Certificate II certificate">View</button></td>
             </tr>
             <tr>
               <td class="c-name"><img src="anthropic-logo.png" alt="" loading="lazy" width="28" height="28" />Claude Platform 101</td>
@@ -453,6 +454,17 @@
       <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
     <img id="lightbox-img" src="" alt="" />
+  </dialog>
+
+  <dialog id="certbox" class="lightbox certbox" aria-labelledby="certbox-title">
+    <div class="lightbox-bar">
+      <p id="certbox-title"></p>
+      <a id="certbox-verify" class="text-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Verify on TESDA</a>
+      <a id="certbox-tab" class="text-link" href="certificate.html" target="_blank" rel="noopener">Open in new tab <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <button type="button" class="lightbox-close" id="certbox-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="cert-wrap"><div class="cert-stage" id="certbox-stage" role="img" aria-label=""></div></div>
+    <p class="cert-note">View only. Downloading, copying and printing are turned off.</p>
   </dialog>
 
   <div id="toast" role="status" aria-live="polite"></div>
