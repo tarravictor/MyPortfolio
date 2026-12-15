@@ -87,7 +87,7 @@
       var c = CERTS[id] || CERTS.nc2;
       var s = document.getElementById('cert-page-stage');
       paint(s, c);
-      s.style.maxWidth = 'calc((100svh - 150px) * ' + c.w + ' / ' + c.h + ')';
+      s.style.maxWidth = 'calc((100svh - 230px) * ' + c.w + ' / ' + c.h + ')';
       document.title = c.title + ' | Victor Tarra';
       document.getElementById('cert-page-title').textContent = c.title;
       document.getElementById('cert-page-org').textContent = c.org;
