@@ -137,7 +137,6 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); letter-spacing: -.
 .facts dt { color: var(--muted); }
 .facts dd { color: var(--ink-2); }
 .note { font-size: 13px; color: var(--muted); }
-.project-body > .text-link { margin-top: auto; align-self: flex-start; }
 
 /* ---------- Credentials ---------- */
 .band { background: var(--card); }
@@ -430,3 +429,30 @@ body.doc .footer { padding-left: 16px; padding-right: 16px; }
 }
 @media print { .certbox, .cert-page { display: none !important; } }
 .certbox [hidden], .cert-page [hidden] { display: none !important; }
+
+/* ----- Project cards: summary on the card, everything in the pop-up ----- */
+.project .facts, .project .note { display: none; }
+.project-body > p:not(.course):not(.note) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.details-btn { min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.details-btn:hover { border-color: var(--ink); background: var(--soft); }
+.card-actions { margin-top: auto; padding-top: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; }
+.card-actions .details-btn { order: 2; }
+.card-actions .text-link { padding: 10px 0; }
+
+.projbox { width: min(880px, calc(100vw - 24px)); max-height: calc(100svh - 24px); padding: 0; border: 0; border-radius: 24px; background: var(--card); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.projbox::backdrop { background: rgba(10, 14, 12, .72); backdrop-filter: blur(4px); animation: fade .28s ease; }
+.projbox[open] { animation: pop-in .38s var(--ease); }
+@keyframes pop-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+.projbox-media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--soft); }
+.projbox-body { display: flex; flex-direction: column; gap: 12px; padding: 24px clamp(20px, 4vw, 40px) 32px; }
+.projbox h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.projbox-text { font-size: 17px; line-height: 1.65; color: var(--ink-2); }
+.projbox .facts { font-size: 15px; margin-top: 6px; }
+.projbox .facts div { grid-template-columns: 110px 1fr; }
+.projbox .note:empty, .projbox [hidden] { display: none; }
+.projbox-actions { margin-top: 10px; }
+.projbox-close { position: sticky; top: 12px; float: right; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin: 12px 12px -56px 0; padding: 0; border: 0; border-radius: 999px; background: rgba(20, 24, 26, .7); color: #fff; cursor: pointer; backdrop-filter: blur(6px); }
+.projbox-close:hover { background: rgba(20, 24, 26, .9); }
+.projbox-close .ic { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .projbox[open], .projbox::backdrop { animation: none; } }
+@media print { .projbox { display: none !important; } }

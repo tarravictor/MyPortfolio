@@ -78,25 +78,49 @@
   darkQuery.addEventListener?.('change', paintTheme);
   paintTheme();
 
-  // ----- Screenshot lightbox -----
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  const lbTitle = document.getElementById('lightbox-title');
-  const lbVisit = document.getElementById('lightbox-visit');
+  // ----- Project details pop-up -----
+  const pb = document.getElementById('projbox');
+  const $ = id => document.getElementById(id);
   let opener = null;
-  document.querySelectorAll('button.shot').forEach(btn => btn.addEventListener('click', () => {
-    const img = btn.querySelector('img');
-    opener = btn;
-    lbImg.src = btn.dataset.full || img.currentSrc || img.src;
-    lbImg.alt = img.alt;
-    lbTitle.textContent = btn.dataset.title;
-    lbVisit.href = btn.dataset.href;
-    lbVisit.setAttribute('aria-label', `Visit ${btn.dataset.title} (opens in a new tab)`);
-    if (lb.showModal) lb.showModal(); else window.open(btn.dataset.href, '_blank', 'noopener');
-  }));
-  document.getElementById('lightbox-close')?.addEventListener('click', () => lb.close());
-  lb?.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-  lb?.addEventListener('close', () => opener?.focus());
+  const fill = (target, source) => { target.replaceChildren(...(source ? [...source.childNodes].map(n => n.cloneNode(true)) : [])); };
+  const openProject = (article, from) => {
+    const shot = article.querySelector('.shot');
+    const body = article.querySelector('.project-body');
+    const link = body.querySelector('a.text-link');
+    const pic = shot?.querySelector('picture, img');
+    const media = $('projbox-media');
+    media.replaceChildren();
+    if (pic) {
+      const clone = pic.cloneNode(true);
+      clone.querySelectorAll('img').forEach(i => { i.loading = 'eager'; });
+      if (clone.tagName === 'IMG') clone.loading = 'eager';
+      clone.querySelectorAll('source').forEach(s => s.setAttribute('sizes', '(min-width: 900px) 860px, 100vw'));
+      media.append(clone);
+    }
+    fill($('projbox-course'), body.querySelector('.course'));
+    $('projbox-title').textContent = body.querySelector('h3')?.textContent || '';
+    const desc = [...body.children].find(el => el.tagName === 'P' && !el.classList.contains('course') && !el.classList.contains('note'));
+    $('projbox-text').textContent = desc ? desc.textContent : '';
+    fill($('projbox-facts'), body.querySelector('.facts'));
+    const note = body.querySelector('.note');
+    $('projbox-note').textContent = note ? note.textContent : '';
+    $('projbox-note').hidden = !note;
+    const cta = $('projbox-link');
+    if (link) {
+      cta.href = link.href;
+      cta.textContent = link.textContent.trim();
+      if (link.target === '_blank') { cta.target = '_blank'; cta.rel = 'noopener noreferrer'; } else { cta.removeAttribute('target'); }
+      cta.hidden = false;
+    } else cta.hidden = true;
+    opener = from;
+    if (pb.showModal) { pb.showModal(); pb.scrollTop = 0; } else if (link) location.href = link.href;
+  };
+  document.querySelectorAll('.project').forEach(article => {
+    article.querySelectorAll('button.shot, .js-details').forEach(btn => btn.addEventListener('click', () => openProject(article, btn)));
+  });
+  $('projbox-close')?.addEventListener('click', () => pb.close());
+  pb?.addEventListener('click', e => { if (e.target === pb) pb.close(); });
+  pb?.addEventListener('close', () => opener?.focus());
 
   // ----- Copy email -----
   const toast = document.getElementById('toast');
