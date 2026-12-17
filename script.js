@@ -129,9 +129,9 @@
   copyBtn?.addEventListener('click', async () => {
     const label = copyBtn;
     try {
-      await navigator.clipboard.writeText('tarravdc@proton.me');
+      await navigator.clipboard.writeText('victordanielle.tarra@gmail.com');
     } catch {
-      location.href = 'mailto:tarravdc@proton.me';
+      location.href = 'mailto:victordanielle.tarra@gmail.com';
       return;
     }
     label.textContent = 'Copied';
