@@ -157,6 +157,6 @@
 
   // ----- Seal fallback -----
   document.querySelectorAll('.seal[id]').forEach(img => img.addEventListener('error', () => {
-    img.src = img.id === 'seal-sbca' ? `https://placehold.co/96x96/FFFFFF/17202A?text=SBCA` : 'dlscsb.svg';
+    if (img.id === 'seal-dlscsb') img.src = 'dlscsb.svg'; else img.hidden = true;
   }, { once: true }));
 })();

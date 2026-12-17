@@ -9,20 +9,21 @@
   <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0E131C" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://tarravictor.github.io/MyPortfolio/privacy.html" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m3/v9xclebGPZrEqSOg/mvUuJF/owQPWjVMjzly1fbo=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-Y8M2nyVjJnbpSzcmLPBDqtbo3uvzaY9uq6XXH+BQgis='; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://ghchart.rshah.org https://avatars.githubusercontent.com https://placehold.co; frame-src https://form.jotform.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m3/v9xclebGPZrEqSOg/mvUuJF/owQPWjVMjzly1fbo=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-Y8M2nyVjJnbpSzcmLPBDqtbo3uvzaY9uq6XXH+BQgis='; style-src 'self'; font-src 'self'; img-src 'self' data: https://ghchart.rshah.org; frame-src 'none'; connect-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script>if (window.top !== window.self) window.top.location = window.self.location;</script>
   <script>document.documentElement.classList.add('js');</script>
   <script>try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2" />
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts.css" />
+  <link rel="stylesheet" href="style.css?v=20261217c" />
   <script src="script.js" defer></script>
 </head>
 <body class="doc">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   </svg>
@@ -82,9 +83,8 @@
         <h2>Content from other services</h2>
         <p>Some parts of the page are loaded from other companies' servers. When your browser requests them, those servers receive the technical information every web request includes, such as your IP address and browser type. Each service handles that information under its own privacy policy.</p>
         <dl class="policy-list">
-          <div><dt>Google Fonts</dt><dd>Loads the Inter and Space Grotesk typefaces on every page. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></dd></div>
+          
           <div><dt>ghchart.rshah.org</dt><dd>Draws the GitHub contribution chart in the Credentials section. Run by an independent developer, not by GitHub.</dd></div>
-          <div><dt>GitHub</dt><dd>Supplies the CSB-DSTALGO organization picture. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub General Privacy Statement</a></dd></div>
           <div><dt>Jotform</dt><dd>Provides the contact form. It loads only if you open "Send a message from this page" or follow the contact form link. <a href="https://www.jotform.com/privacy/" target="_blank" rel="noopener noreferrer">Jotform Privacy Policy</a></dd></div>
         </dl>
       </section>
