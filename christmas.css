@@ -10,9 +10,6 @@ html.xmas { --red: #B8322A; --snow: #B7C4D4; }
 }
 html.xmas[data-theme="dark"] { --red: #FF8A80; --snow: #FFFFFF; }
 
-/* light snow */
-.snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
-
 /* greeting above the name */
 html.xmas .xmas-greet {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-bottom: 18px;
@@ -30,11 +27,6 @@ html.xmas .xmas-sleigh {
 }
 html.xmas .xmas-sleigh img { display: block; width: 100%; height: auto; }
 @media (max-width: 520px) { html.xmas .xmas-sleigh { left: -3%; width: 44%; } }
-
-/* snow toggle in the top bar */
-html.xmas .icon-btn.js-snow { display: grid; }
-html.xmas .icon-btn.js-snow[hidden] { display: none; }
-html.xmas .icon-btn.js-snow[aria-pressed="false"] { color: var(--muted); }
 
 /* footer greeting */
 html.xmas .xmas-note { display: block; margin-top: 10px; color: var(--red); }
