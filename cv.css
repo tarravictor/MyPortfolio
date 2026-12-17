@@ -1,0 +1,67 @@
+:root { --ink: #14181A; --ink-2: #3A4247; --muted: #5B6469; --rule: #C9D0CC; --accent: #0B6B3A; --bg: #E9ECE9; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 "Inter", "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.cv-bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #DDE1DD; }
+.cv-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: var(--ink-2); font-weight: 500; text-decoration: none; }
+.cv-back:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.cv-title { flex: 1; min-width: 0; font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-actions { display: flex; gap: 8px; }
+.cv-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font: inherit; font-size: 14.5px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1.5px solid transparent; }
+.cv-btn.primary { background: var(--accent); color: #fff; }
+.cv-btn.primary:hover { background: #08512C; }
+.cv-btn.ghost { background: #fff; border-color: var(--rule); color: var(--ink); }
+.cv-btn.ghost:hover { border-color: var(--ink); }
+
+.paper { width: min(210mm, calc(100% - 32px)); margin: 28px auto 48px; padding: 16mm 17mm; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 20px 50px -24px rgba(0,0,0,.35); border-radius: 4px; font-size: 9.8pt; line-height: 1.36; }
+.cv-head { text-align: center; padding-bottom: 8px; }
+.cv-head h1 { font-size: 21pt; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.headline { margin-top: 2px; font-size: 11pt; font-weight: 600; color: var(--accent); }
+.contact { margin-top: 3px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 0; font-size: 8.3pt; color: var(--ink-2); }
+.contact > * { white-space: nowrap; }
+.contact > * + *::before { content: "|"; margin: 0 5px; color: #A9B1AD; }
+.contact a { text-decoration: none; }
+.contact a:hover { text-decoration: underline; }
+
+section { margin-top: 8px; }
+h2 { font-size: 10pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); padding-bottom: 2px; margin-bottom: 5px; border-bottom: 1.2px solid var(--ink); }
+h3 { font-size: 10pt; font-weight: 700; }
+.tech { font-weight: 400; color: var(--ink-2); font-style: italic; }
+.entry { margin-bottom: 5px; break-inside: avoid; }
+.line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.date { flex-shrink: 0; font-size: 9.2pt; color: var(--ink-2); white-space: nowrap; }
+.em { font-style: italic; color: var(--ink-2); }
+.small { margin-top: 2px; font-size: 9.2pt; color: var(--ink-2); }
+.small b { color: var(--ink); font-weight: 600; }
+.paper ul { margin: 2px 0 0 16px; }
+.paper li { margin-top: 1px; padding-left: 2px; }
+.paper ul.skills, .paper ul.certs { list-style: none; margin-left: 0; }
+.skills b { font-weight: 600; }
+.certs li { display: flex; justify-content: space-between; gap: 12px; }
+.certs b { font-weight: 600; }
+
+@media (max-width: 640px) {
+  .cv-bar { padding: 8px 12px; gap: 8px; }
+  .cv-title { display: none; }
+  .cv-actions { margin-left: auto; }
+  .cv-btn { padding: 0 14px; }
+  .paper { width: calc(100% - 16px); margin: 8px auto 24px; padding: 22px 18px; font-size: 13.5px; }
+  .cv-head h1 { font-size: 24px; }
+  .headline, h2 { font-size: 13px; }
+  h3 { font-size: 14px; }
+  .date, .small, .contact { font-size: 12.5px; }
+  .line, .certs li { flex-wrap: wrap; gap: 0 10px; }
+  .contact { flex-direction: column; align-items: center; }
+  .contact > * + *::before { content: none; }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm 15mm; }
+  body { background: #fff; }
+  .cv-bar { display: none; }
+  .paper { width: auto; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  a { text-decoration: none; }
+}
