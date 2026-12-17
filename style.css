@@ -456,3 +456,153 @@ body.doc .footer { padding-left: 16px; padding-right: 16px; }
 .projbox-close .ic { width: 18px; height: 18px; }
 @media (prefers-reduced-motion: reduce) { .projbox[open], .projbox::backdrop { animation: none; } }
 @media print { .projbox { display: none !important; } }
+
+/* ---------- Phones and small tablets ---------- */
+.contact-actions { flex: 1 1 300px; }
+.orgs-cards a { padding: 10px 0; margin: -10px 0; }
+@media (max-width: 760px) {
+  .section { padding-top: 52px; padding-bottom: 52px; }
+  #about { padding-top: 8px; }
+  .topbar-inner { padding: 8px 16px 6px; }
+  .mark { font-size: 18px; }
+  .topnav { gap: 4px; justify-content: flex-start; scrollbar-width: none; margin: 0 -16px; padding: 0 16px 4px; }
+  .topnav::-webkit-scrollbar { display: none; }
+  .topnav a { flex: 0 0 auto; min-height: 40px; padding: 0 14px; }
+  .topnav .nav-cta { margin-left: auto; }
+  .hero { padding-top: 24px; padding-bottom: 40px; gap: 32px; }
+  .hero-lede { font-size: 17px; margin-top: 20px; }
+  .actions { margin-top: 24px; }
+  .actions .btn { flex: 1 1 100%; }
+  .portrait { max-width: 340px; flex-basis: 100%; }
+  .portrait-card { aspect-ratio: 1 / 1; border-radius: 24px; }
+  .portrait-card img { width: 100%; }
+  .section-head { margin-bottom: 24px; }
+  .statement { font-size: 17px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { padding: 16px; border-radius: 16px; }
+  .tile-label { font-size: 11.5px; margin-bottom: 6px; }
+  .tile p:last-child { font-size: 15px; }
+  .project-grid { gap: 16px; }
+  .project-body { padding: 18px 18px 18px; }
+  .project h3 { font-size: 23px; }
+  .cred-grid { gap: 40px; }
+  .cred-grid.more { margin-top: 40px; }
+  .band h3.sub { margin-bottom: 18px; }
+  .edu li { padding: 14px; gap: 14px; border-radius: 16px; }
+  .edu .seal { flex-basis: 52px; width: 52px; height: 52px; }
+  .edu .what { font-size: 16px; }
+  .contact-card { padding: 36px 22px; border-radius: 24px; gap: 22px; }
+  .contact-card .intro { font-size: 16px; }
+  .email-row { flex-wrap: nowrap; }
+  .email { flex: 1 1 auto; min-width: 0; justify-content: center; padding: 0 16px; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-copy { grid-column: 1 / -1; }
+  .footer-top { grid-column: 1 / -1; text-align: left; margin-top: 0; padding-top: 0; border-top: 0; }
+  .projbox { border-radius: 20px; }
+}
+@media (max-width: 380px) {
+  .tiles { grid-template-columns: 1fr; }
+  .hero-name { font-size: 60px; }
+  .email { font-size: 15px; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero-text { flex-basis: 100%; }
+  .portrait { max-width: 360px; margin: 0; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ==========================================================
+   Compact scale: calmer type and spacing everywhere
+   ========================================================== */
+:root { --max: 1120px; }
+body { font-size: 16px; }
+.topbar-inner { padding-top: 10px; padding-bottom: 10px; }
+.mark { font-size: 18px; }
+.topnav a { min-height: 40px; font-size: 14.5px; padding: 0 13px; }
+.icon-btn { width: 40px; height: 40px; }
+.btn { min-height: 46px; padding: 0 20px; font-size: 15px; border-radius: 10px; }
+.section { padding-top: 64px; padding-bottom: 64px; }
+
+.hero { padding-top: 32px; padding-bottom: 48px; gap: 32px 64px; }
+.badge { font-size: 13px; padding: 6px 12px; margin-bottom: 16px; }
+.hero-name { font-size: clamp(52px, 7.2vw, 96px); }
+.hero-lede { margin-top: 20px; font-size: 17px; max-width: 38ch; }
+.actions { margin-top: 26px; gap: 10px; }
+.portrait { max-width: 340px; flex-basis: 280px; }
+.portrait-card { aspect-ratio: 5 / 6; border-radius: 24px; }
+
+.section-head { margin-bottom: 24px; }
+.section-head h2, .band h3.sub { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.03em; }
+.cred-grid.more h3.sub { font-size: clamp(24px, 2.6vw, 30px); }
+.statement { font-size: 17px; margin-top: 12px; }
+.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { padding: 18px 20px; border-radius: 16px; }
+.tile-label { font-size: 11.5px; margin-bottom: 6px; }
+.tile p:last-child { font-size: 15px; }
+
+.project-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.project { border-radius: 20px; }
+.project-body { padding: 18px 20px 18px; gap: 8px; }
+.project h3 { font-size: 21px; }
+.project-body > p:not(.course):not(.note) { font-size: 15px; line-height: 1.55; }
+.course { font-size: 12px; }
+.course .code { font-size: 11px; padding: 3px 8px; }
+.card-actions { padding-top: 6px; }
+.card-actions .text-link { font-size: 15px; }
+.details-btn { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+
+.band h3.sub { margin-bottom: 20px; }
+.sub-gap { margin-top: 40px; }
+.edu { gap: 12px; }
+.edu li { padding: 14px 16px; gap: 14px; border-radius: 16px; }
+.edu .seal { flex-basis: 52px; width: 52px; height: 52px; }
+.edu .what { font-size: 16px; }
+.edu .detail, .edu .when { font-size: 13.5px; }
+.certs { font-size: 14.5px; }
+.certs td { padding-top: 10px; padding-bottom: 10px; }
+.c-name img { width: 40px; height: 40px; flex-basis: 40px; }
+.c-n { gap: 12px; }
+.c-org, .c-date { font-size: 13.5px; }
+.c-link a, .c-view { min-height: 40px; padding: 0 14px; font-size: 13.5px; }
+
+.contact-card { padding: 44px clamp(22px, 5vw, 52px); border-radius: 24px; }
+.contact-card h2 { font-size: clamp(30px, 4.4vw, 44px); }
+.contact-card .intro { font-size: 16px; margin-top: 10px; }
+.email, .copy-btn { min-height: 46px; }
+.footer { font-size: 14px; }
+
+.projbox { width: min(760px, calc(100vw - 24px)); }
+.projbox h2 { font-size: clamp(24px, 3.4vw, 32px); }
+.projbox-text { font-size: 16px; }
+
+@media (max-width: 760px) {
+  .section { padding-top: 44px; padding-bottom: 44px; }
+  .hero { padding-top: 20px; padding-bottom: 32px; gap: 24px; }
+  /* photo becomes a compact avatar above the name */
+  .portrait { order: -1; flex: 0 0 auto; width: 132px; max-width: 132px; margin: 0; }
+  .portrait-card { aspect-ratio: 1 / 1; border-radius: 28px; animation: none; }
+  .portrait-card img { width: 118%; }
+  .hero-name { font-size: clamp(48px, 14vw, 64px); }
+  .hero-lede { font-size: 16px; margin-top: 16px; }
+  .actions { margin-top: 20px; }
+  .actions .btn { flex: 1 1 auto; }
+  .section-head h2, .band h3.sub { font-size: 28px; }
+  .statement { font-size: 16px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tile { padding: 14px; border-radius: 14px; }
+  .tile p:last-child { font-size: 14px; line-height: 1.45; }
+  .project-body { padding: 16px 16px 14px; }
+  .project h3 { font-size: 19px; }
+  .project-body > p:not(.course):not(.note) { font-size: 14.5px; -webkit-line-clamp: 2; }
+  .contact-card { padding: 30px 20px; }
+  .contact-card h2 { font-size: 30px; }
+  .cred-grid.more h3.sub { font-size: 24px; }
+}
+@media (max-width: 380px) { .tiles { grid-template-columns: 1fr; } .hero-name { font-size: 48px; } }
+@media (min-width: 761px) and (max-width: 1000px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .certs td, .certs tr:last-child td { padding: 0; }
+  .certs tr { padding: 12px 0; row-gap: 2px; }
+  .certs .c-name { margin-bottom: 0; }
+  .certs .c-org, .certs .c-date { padding-left: 52px; line-height: 1.4; }
+}
