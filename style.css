@@ -685,3 +685,7 @@ body { font-size: 16px; }
   .to-top { right: 14px; bottom: 14px; }
 }
 @media print { .filters, .to-top, .btn-icon { display: none !important; } }
+
+.btn-cv { gap: 8px; }
+.btn-cv .ic { width: 17px; height: 17px; }
+@media (max-width: 760px) { .actions .btn-cv { flex: 1 1 0; min-width: 0; padding: 0 12px; } .actions .btn-icon { flex: 0 0 46px; } }
