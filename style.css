@@ -582,7 +582,7 @@ body { font-size: 16px; }
   /* photo becomes a compact avatar above the name */
   .portrait { order: -1; flex: 0 0 auto; width: 132px; max-width: 132px; margin: 0; }
   .portrait-card { aspect-ratio: 1 / 1; border-radius: 28px; animation: none; }
-  .portrait-card img { width: 118%; }
+  .portrait-card img { width: 96%; }
   .hero-name { font-size: clamp(48px, 14vw, 64px); }
   .hero-lede { font-size: 16px; margin-top: 16px; }
   .actions { margin-top: 20px; }
