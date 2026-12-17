@@ -55,12 +55,45 @@
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="style.css?v=20261217d" />
-  <script src="script.js?v=20261217d" defer></script>
-  <script src="certs.js?v=20261217d" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261217e" />
+  <script src="script.js?v=20261217e" defer></script>
+  <script src="certs.js?v=20261217e" defer></script>
 </head>
 <body>
   <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4" />
+  <path d="m6 8-4 4 4 4" />
+  <path d="m14.5 4-5 16" /></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+  <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+  <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z" />
+  <path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18" />
+  <path d="m2.3 2.3 7.286 7.286" />
+  <circle cx="11" cy="11" r="2" /></symbol>
+    <symbol id="i-blocks" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="14" y="3" rx="1" />
+  <path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3" /></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+  <path d="M18 9a9 9 0 0 1-9 9" /></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2" />
+  <rect width="6" height="6" x="9" y="9" rx="1" />
+  <path d="M15 2v2" />
+  <path d="M15 20v2" />
+  <path d="M2 15h2" />
+  <path d="M2 9h2" />
+  <path d="M20 15h2" />
+  <path d="M20 9h2" />
+  <path d="M9 2v2" />
+  <path d="M9 20v2" /></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+  <path d="M9 18c-4.51 2-5-2-7-2" /></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+  <rect width="4" height="12" x="2" y="9" />
+  <circle cx="4" cy="4" r="2" /></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
@@ -94,7 +127,9 @@
         <p class="hero-lede">I study Information Systems at <strong class="em-school">De La Salle–College of Saint Benilde</strong> and build web apps, prototypes and the systems behind them.</p>
         <p class="actions">
           <a href="#projects" class="btn btn-primary">See my projects</a>
-          <a href="mailto:victordanielle.tarra@gmail.com" class="btn btn-ghost">victordanielle.tarra@gmail.com</a>
+          <a href="mailto:victordanielle.tarra@gmail.com" class="btn btn-ghost">Email me</a>
+          <a href="https://github.com/tarravictor" class="btn-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
+          <a href="https://linkedin.com/in/tarravictor" class="btn-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
         </p>
       </div>
       <div class="portrait">
@@ -113,12 +148,12 @@
         <p class="statement">I like figuring out how a process works, then building the system that makes it easier. My focus is certifications, software development and continuous learning.</p>
       </div>
       <div class="tiles" id="skills">
-        <div class="tile"><p class="tile-label">Languages</p><p>C#, Java, Python, HTML, CSS, JavaScript</p></div>
-        <div class="tile"><p class="tile-label">Frameworks</p><p>ASP.NET Core MVC, Next.js, React, Bootstrap</p></div>
-        <div class="tile"><p class="tile-label">Design</p><p>Figma, high-fidelity prototypes</p></div>
-        <div class="tile"><p class="tile-label">Foundations</p><p>Object-oriented programming, data structures, business process and system design</p></div>
-        <div class="tile"><p class="tile-label">Ways of working</p><p>Agile basics, Git and GitHub, team projects</p></div>
-        <div class="tile"><p class="tile-label">Hardware</p><p>Computer systems servicing (TESDA NC II)</p></div>
+        <div class="tile"><span class="tile-ic" aria-hidden="true"><svg><use href="#i-code"/></svg></span><p class="tile-label">Languages</p><p>C#, Java, Python, HTML, CSS, JavaScript</p></div>
+        <div class="tile"><span class="tile-ic" aria-hidden="true"><svg><use href="#i-layers"/></svg></span><p class="tile-label">Frameworks</p><p>ASP.NET Core MVC, Next.js, React, Bootstrap</p></div>
+        <div class="tile"><span class="tile-ic" aria-hidden="true"><svg><use href="#i-pen"/></svg></span><p class="tile-label">Design</p><p>Figma, high-fidelity prototypes</p></div>
+        <div class="tile"><span class="tile-ic" aria-hidden="true"><svg><use href="#i-blocks"/></svg></span><p class="tile-label">Foundations</p><p>Object-oriented programming, data structures, business process and system design</p></div>
+        <div class="tile"><span class="tile-ic" aria-hidden="true"><svg><use href="#i-git"/></svg></span><p class="tile-label">Ways of working</p><p>Agile basics, Git and GitHub, team projects</p></div>
+        <div class="tile"><span class="tile-ic" aria-hidden="true"><svg><use href="#i-cpu"/></svg></span><p class="tile-label">Hardware</p><p>Computer systems servicing (TESDA NC II)</p></div>
       </div>
     </section>
 
@@ -127,9 +162,14 @@
         <h2 id="projects-title">Selected projects</h2>
         <p class="intro">School and personal projects, newest first.</p>
       </div>
-      <div class="project-grid">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="chip js-filter" data-filter="all" aria-pressed="true">All <span class="count"></span></button>
+        <button type="button" class="chip js-filter" data-filter="personal" aria-pressed="false">Personal <span class="count"></span></button>
+        <button type="button" class="chip js-filter" data-filter="school" aria-pressed="false">School <span class="count"></span></button>
+      </div>
+      <div class="project-grid" id="project-grid">
 
-        <article class="project">
+        <article class="project" data-kind="personal">
           <button type="button" class="shot" data-href="https://tarravictor.github.io/EvenFold-FINANCE/" data-title="EvenFold FINANCE" data-full="evenfold-preview.webp" aria-label="View details of EvenFold FINANCE">
             <picture>
               <source type="image/webp" srcset="evenfold-preview-1000.webp 1000w, evenfold-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -137,7 +177,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">PERSONAL</span> Personal project</p>
+            <p class="course"><span class="code">PERSONAL</span> <span class="course-name">Personal project</span></p>
             <h3>EvenFold FINANCE</h3>
             <p>A personal finance tracker for Filipinos. It shows where your money goes, keeps track of who owes you, splits bills with friends, and helps you work toward savings goals.</p>
             <dl class="facts">
@@ -152,7 +192,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-kind="personal">
           <button type="button" class="shot" data-href="skills/" data-title="Claude Skills" data-full="claudeskills-preview.webp" aria-label="View details of Claude Skills">
             <picture>
               <source type="image/webp" srcset="claudeskills-preview-1000.webp 1000w, claudeskills-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -160,7 +200,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">PERSONAL</span> Personal project</p>
+            <p class="course"><span class="code">PERSONAL</span> <span class="course-name">Personal project</span></p>
             <h3>Claude Skills</h3>
             <p>A searchable library of 60 Claude skills in 8 categories. You can read each skill, copy it, or download it, and the site installs as an app that works offline.</p>
             <dl class="facts">
@@ -175,7 +215,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-kind="school">
           <button type="button" class="shot" data-href="https://github.com/tarravictor/Game-of-Life-Final-Project-Group-2" data-title="Game of Life with Music" data-full="gameoflife-preview.webp" aria-label="View details of Game of Life with Music">
             <picture>
               <source type="image/webp" srcset="gameoflife-preview-1000.webp 1000w, gameoflife-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -183,7 +223,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">APPDAET</span> Application Development and Emerging Technologies</p>
+            <p class="course"><span class="code">APPDAET</span> <span class="course-name">Application Development and Emerging Technologies</span></p>
             <h3>Game of Life with Music</h3>
             <p>Conway's Game of Life where every new cell plays a note. It has six instruments, all built from math with NumPy instead of recorded sounds.</p>
             <dl class="facts">
@@ -198,7 +238,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-kind="school">
           <button type="button" class="shot" data-href="https://tarravictor.github.io/PresyoWise-Prototype/" data-title="PresyoWise" data-full="presyowise-preview.webp" aria-label="View details of PresyoWise">
             <picture>
               <source type="image/webp" srcset="presyowise-preview-1000.webp 1000w, presyowise-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -206,7 +246,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">SYSANDE</span> Systems Analysis and Design</p>
+            <p class="course"><span class="code">SYSANDE</span> <span class="course-name">Systems Analysis and Design</span></p>
             <h3>PresyoWise</h3>
             <p>A prototype of an AI-powered app for comparing prices of food and basic goods in the Philippines, with store comparison, SRP checks, price alerts and a shopping-list budget planner.</p>
             <dl class="facts">
@@ -222,7 +262,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-kind="school">
           <button type="button" class="shot" data-href="https://tarravictor.github.io/Barangay-Bagsakan/" data-title="Barangay Bagsakan" data-full="bagsakan-preview.webp" aria-label="View details of Barangay Bagsakan">
             <picture>
               <source type="image/webp" srcset="bagsakan-preview-1000.webp 1000w, bagsakan-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -230,7 +270,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">WEBDEVT</span> Web Development</p>
+            <p class="course"><span class="code">WEBDEVT</span> <span class="course-name">Web Development</span></p>
             <h3>Barangay Bagsakan</h3>
             <p>A website where residents report surplus food that's still safe to eat, so the barangay can collect it and share it with families who need it.</p>
             <dl class="facts">
@@ -245,7 +285,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-kind="school">
           <button type="button" class="shot" data-href="http://beepalertsph.runasp.net/" data-title="BeepAlerts.PH" data-full="beepalerts-preview.webp" aria-label="View details of BeepAlerts.PH">
             <picture>
               <source type="image/webp" srcset="beepalerts-preview-1000.webp 1000w, beepalerts-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -253,7 +293,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">ENTPROG</span> Enterprise Programming</p>
+            <p class="course"><span class="code">ENTPROG</span> <span class="course-name">Enterprise Programming</span></p>
             <h3>BeepAlerts.PH</h3>
             <p>A web platform where LRT-1 commuters report incidents and get transportation alerts.</p>
             <dl class="facts">
@@ -269,7 +309,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-kind="school">
           <button type="button" class="shot" data-href="https://tarravictor.github.io/TommyCo_FUNDSYS/" data-title="TommyCo Coffee Shop" data-full="tommyco-preview.webp" aria-label="View details of TommyCo Coffee Shop">
             <picture>
               <source type="image/webp" srcset="tommyco-preview-1000.webp 1000w, tommyco-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -277,7 +317,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">FUNDSYS</span> Fundamentals of Information Systems</p>
+            <p class="course"><span class="code">FUNDSYS</span> <span class="course-name">Fundamentals of Information Systems</span></p>
             <h3>TommyCo Coffee Shop</h3>
             <p>A website for a local coffee shop in Manila that shows its products, services, and business details, and how technology can support its daily operations.</p>
             <dl class="facts">
@@ -291,7 +331,7 @@
           </div>
         </article>
 
-        <article class="project">
+        <article class="project" data-kind="school">
           <button type="button" class="shot" data-href="https://tarravictor.github.io/APPDAET-BTIS2-GROUP02/" data-title="APPDAET Project Manager" data-full="appdaet-preview.webp" aria-label="View details of APPDAET Project Manager">
             <picture>
               <source type="image/webp" srcset="appdaet-preview-1000.webp 1000w, appdaet-preview.webp 1600w" sizes="(min-width: 1200px) 380px, (min-width: 760px) 50vw, 100vw" />
@@ -299,7 +339,7 @@
             </picture>
           </button>
           <div class="project-body">
-            <p class="course"><span class="code">APPDAET</span> Application Development and Emerging Technologies</p>
+            <p class="course"><span class="code">APPDAET</span> <span class="course-name">Application Development and Emerging Technologies</span></p>
             <h3>APPDAET Project Manager</h3>
             <p>A shared dashboard for organizing tasks, documenting project work, and keeping the APPDAET team aligned.</p>
             <dl class="facts">
@@ -510,6 +550,7 @@
     <div class="cert-legal" role="note"><p><b>View only.</b> This certificate contains personal information and is shared for viewing only. Downloading, copying, screenshotting or reproducing it without the owner's consent is not allowed.</p><p>Using, altering or reproducing it to misrepresent identity or credentials may be punished under <b>Republic Act No. 10173</b> (Data Privacy Act of 2012), <b>Republic Act No. 10175</b> (Cybercrime Prevention Act of 2012, Sec. 4(b): computer-related forgery and identity theft) and <b>Article 172 of the Revised Penal Code</b> (falsification and use of falsified documents).</p></div>
   </dialog>
 
+  <a href="#top" class="to-top" id="to-top" aria-label="Back to top"><svg class="ic"><use href="#i-up"/></svg></a>
   <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

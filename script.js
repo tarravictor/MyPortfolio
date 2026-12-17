@@ -12,6 +12,7 @@
   const update = () => {
     ticking = false;
     bar?.classList.toggle('scrolled', scrollY > 8);
+    document.getElementById('to-top')?.classList.toggle('show', scrollY > innerHeight * 1.2);
     const prog = document.getElementById('progress');
     const maxY = document.documentElement.scrollHeight - innerHeight;
     if (prog) prog.style.transform = `scaleX(${maxY > 0 ? Math.min(1, scrollY / maxY) : 0})`;
@@ -118,6 +119,29 @@
   document.querySelectorAll('.project').forEach(article => {
     article.querySelectorAll('button.shot, .js-details').forEach(btn => btn.addEventListener('click', () => openProject(article, btn)));
   });
+  // Click anywhere on a card (except its links and buttons) to open the details
+  document.querySelectorAll('.project').forEach(article => article.addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;
+    openProject(article, article.querySelector('.js-details'));
+  }));
+
+  // ----- Project filters -----
+  const cards = [...document.querySelectorAll('.project[data-kind]')];
+  const chips = [...document.querySelectorAll('.js-filter')];
+  chips.forEach(chip => {
+    const f = chip.dataset.filter;
+    const n = f === 'all' ? cards.length : cards.filter(c => c.dataset.kind === f).length;
+    const span = chip.querySelector('.count'); if (span) span.textContent = n;
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      cards.forEach(c => {
+        const show = f === 'all' || c.dataset.kind === f;
+        c.hidden = !show;
+        if (show) { c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); c.classList.add('is-in'); }
+      });
+    });
+  });
+
   $('projbox-close')?.addEventListener('click', () => pb.close());
   pb?.addEventListener('click', e => { if (e.target === pb) pb.close(); });
   pb?.addEventListener('close', () => opener?.focus());
