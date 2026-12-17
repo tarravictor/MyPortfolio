@@ -12,6 +12,9 @@
   const update = () => {
     ticking = false;
     bar?.classList.toggle('scrolled', scrollY > 8);
+    const prog = document.getElementById('progress');
+    const maxY = document.documentElement.scrollHeight - innerHeight;
+    if (prog) prog.style.transform = `scaleX(${maxY > 0 ? Math.min(1, scrollY / maxY) : 0})`;
     const mark = innerHeight * 0.4;
     let current = -1;
     stations.forEach((s, i) => { if (s && s.getBoundingClientRect().top - mark <= 0) current = i; });

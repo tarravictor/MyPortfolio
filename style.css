@@ -275,17 +275,69 @@ h1, h2, h3 { text-wrap: balance; font-family: var(--display); letter-spacing: -.
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity var(--enter, .7s) var(--ease) calc(var(--i, 0) * 60ms), transform var(--enter, .7s) var(--ease) calc(var(--i, 0) * 60ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
-.hero-text > *, .portrait { animation: rise .8s var(--ease) both; }
+.hero-text > :not(.hero-name), .portrait { animation: rise .8s var(--ease) both; }
 .hero-text > :nth-child(2) { animation-delay: .05s; } .hero-text > :nth-child(3) { animation-delay: .1s; }
 .hero-text > :nth-child(4) { animation-delay: .18s; } .hero-text > :nth-child(5) { animation-delay: .24s; }
 .portrait { animation-delay: .15s; }
 .topbar.scrolled { border-bottom-color: var(--rule); }
 .lightbox::backdrop { animation: fade .28s ease; }
 @keyframes fade { from { opacity: 0; } }
+
+/* ---------- Animations ---------- */
+/* scroll progress line under the top bar */
+.topbar { position: sticky; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* name slides up out of a mask, line by line */
+.hero-name .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero-name .line > span { display: inline-block; animation: line-up 1s var(--ease) both; }
+.hero-name .line:nth-child(2) > span { animation-delay: .12s; }
+@keyframes line-up { from { transform: translateY(105%); } }
+
+/* badge dot breathes */
+.badge-dot { position: relative; }
+.badge-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--blue); animation: ping 2.2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(3); opacity: 0; } }
+
+/* portrait: photo settles in, then the card floats gently */
+.portrait-card { animation: float 7s ease-in-out 1.2s infinite; }
+.portrait-card img { animation: settle 1.4s var(--ease) .2s both; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes settle { from { transform: translateX(-50%) translateY(6%) scale(1.06); opacity: 0; } }
+
+/* buttons and links respond */
+.btn:hover { transform: translateY(-2px); }
+.btn-primary:hover { box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--blue) 70%, transparent); }
+.text-link .ic { transition: transform .25s var(--ease); }
+.text-link:hover .ic { transform: translate(3px, -3px); }
+
+/* skill tiles lift and pick up the accent */
+.tile { border: 1px solid transparent; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+@media (hover: hover) { .tile:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--blue) 35%, transparent); box-shadow: 0 14px 30px -22px rgba(20,24,26,.5); } }
+
+/* project screenshots zoom softly on hover */
+.shot { overflow: hidden; }
+.shot img { transition: transform .6s var(--ease); }
+@media (hover: hover) { .project:hover .shot img { transform: scale(1.04); } }
+
+/* education, organization and certificate rows */
+.edu li { transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+@media (hover: hover) { .edu li:hover { transform: translateY(-2px); border-color: var(--line); box-shadow: 0 12px 26px -20px rgba(20,24,26,.5); } }
+.certs tr td { transition: background-color .2s; }
+.c-n img { transition: transform .35s var(--ease); }
+@media (hover: hover) { .certs tr:hover .c-n img { transform: scale(1.1) rotate(-4deg); } }
+
+/* staggered scroll reveals for grids */
+.js .project[data-reveal] { transform: translateY(28px) scale(.98); }
+.js .project[data-reveal].is-in { transform: none; }
+.js .contact-card[data-reveal] { transform: translateY(24px) scale(.97); }
+.js .contact-card[data-reveal].is-in { transform: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .progress { display: none; }
 }
 
 /* ---------- Privacy policy page ---------- */
