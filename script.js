@@ -4,71 +4,35 @@
   const ghYear = document.getElementById('github-year');
   if (ghYear) ghYear.textContent = year;
 
-  // ----- Route line: fill with scroll, mark passed + current station -----
-  const fill = document.getElementById('route-fill');
-  const links = [...document.querySelectorAll('.route a[data-station]')];
+  // ----- Top bar: border once scrolled, highlight the section in view -----
+  const bar = document.querySelector('.topbar');
+  const links = [...document.querySelectorAll('.topnav a[data-station]')];
   const stations = links.map(a => document.getElementById(a.dataset.station));
-  const vertical = matchMedia('(min-width: 1000px)');
-
   let ticking = false;
-  let lastCurrent = -1;
   const update = () => {
     ticking = false;
-    const max = document.documentElement.scrollHeight - innerHeight;
+    bar?.classList.toggle('scrolled', scrollY > 8);
     const mark = innerHeight * 0.4;
-    const tops = stations.map(s => (s ? s.getBoundingClientRect().top : Infinity) - mark);
-    tops[0] = -scrollY; // the line starts moving with the first scroll
-
-    // Current station = last section whose top has crossed 40% of the viewport
-    let current = 0;
-    tops.forEach((t, i) => { if (t <= 0) current = i; });
-    if (scrollY >= max - 2) current = stations.length - 1;
-
-    // Fill the line between evenly spaced dots, proportional to progress toward the next station
-    let frac = 0;
-    if (current < stations.length - 1 && scrollY < max - 2) {
-      const span = tops[current + 1] - tops[current];
-      frac = span > 0 ? Math.min(1, Math.max(0, -tops[current] / span)) : 0;
-    }
-    const p = (current + frac) / (stations.length - 1);
-    if (fill) fill.style.transform = vertical.matches ? `scaleY(${p})` : `scaleX(${p})`;
-    if (current !== lastCurrent) {
-      const a = links[current];
-      if (lastCurrent !== -1 && a) { a.classList.remove('arrive'); void a.offsetWidth; a.classList.add('arrive'); }
-      lastCurrent = current;
-    }
+    let current = -1;
+    stations.forEach((s, i) => { if (s && s.getBoundingClientRect().top - mark <= 0) current = i; });
+    if (scrollY >= document.documentElement.scrollHeight - innerHeight - 2) current = stations.length - 1;
     links.forEach((a, i) => {
       a.classList.toggle('active', i === current);
-      a.classList.toggle('passed', i < current);
-      if (i === current) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+      if (i === current) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
   };
-  const nowAt = document.getElementById('now-at');
-  let lastName = 'Start';
-  const wayfind = () => {
-    const active = links.find(a => a.classList.contains('active'));
-    const name = active ? active.querySelector('.label').textContent : 'Start';
-    if (nowAt && name !== lastName) {
-      lastName = name;
-      nowAt.textContent = name;
-      nowAt.classList.remove('swap'); void nowAt.offsetWidth; nowAt.classList.add('swap');
-          }
-  };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); wayfind(); }); } };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', onScroll);
   update();
-  wayfind();
 
   // ----- Scroll reveals: things appear as you reach them, once -----
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!calm && 'IntersectionObserver' in window) {
     const groups = [
-      '.station > h2', '.statement', '.about-list > div', '.intro',
-      '.project .shot', '.project-body > *', '.timeline', '.timeline li',
+      '.section-head', '.tile', '.project', '.edu li',
       '.sub', '.certs tbody tr', '.gh-head', '.gh-chart', '.orgs li',
-      '.email-row', '.socials', '.form-details', '.footer-inner > *'
+      '.contact-card', '.footer-inner > *'
     ];
     const targets = new Set();
     groups.forEach(sel => document.querySelectorAll(sel).forEach(el => targets.add(el)));
@@ -101,7 +65,7 @@
       const label = btn.querySelector('.theme-label');
       if (label) label.textContent = dark ? 'Light theme' : 'Dark theme';
     });
-    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', dark ? '#0E131C' : '#F6F7F9'));
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', dark ? '#0F1312' : '#F5F6F3'));
   };
   themeBtns.forEach(btn => btn.addEventListener('click', () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';
@@ -166,6 +130,6 @@
 
   // ----- Seal fallback -----
   document.querySelectorAll('.seal').forEach(img => img.addEventListener('error', () => {
-    img.src = `https://placehold.co/96x96/FFFFFF/17202A?text=${img.id === 'seal-sbca' ? 'SBCA' : 'CSB'}`;
+    img.src = img.id === 'seal-sbca' ? `https://placehold.co/96x96/FFFFFF/17202A?text=SBCA` : 'dlscsb.svg';
   }, { once: true }));
 })();

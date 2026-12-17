@@ -4,14 +4,11 @@
 
 .xmas-only { display: none; }
 
-html.xmas {
-  --blue: #1D6A48; --blue-dark: #155036; --blue-soft: #DCEDE3;
-  --red: #B8322A; --snow: #B7C4D4;
-}
+html.xmas { --red: #B8322A; --snow: #B7C4D4; }
 @media (prefers-color-scheme: dark) {
-  html.xmas:not([data-theme="light"]) { --blue: #7ED3A4; --blue-dark: #A9E5C3; --blue-soft: #14291D; --red: #FF8A80; --snow: #FFFFFF; }
+  html.xmas:not([data-theme="light"]) { --red: #FF8A80; --snow: #FFFFFF; }
 }
-html.xmas[data-theme="dark"] { --blue: #7ED3A4; --blue-dark: #A9E5C3; --blue-soft: #14291D; --red: #FF8A80; --snow: #FFFFFF; }
+html.xmas[data-theme="dark"] { --red: #FF8A80; --snow: #FFFFFF; }
 
 /* light snow */
 .snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
@@ -26,29 +23,18 @@ html.xmas .xmas-count { color: var(--muted); font-weight: 400; letter-spacing: .
 html.xmas .xmas-count::before { content: "·"; margin-right: 8px; }
 html.xmas .xmas-count[hidden] { display: none; }
 
-/* surname line in red */
-html.xmas .hero-name span:last-child::after { background: var(--red); }
-
-/* current station in red */
-html.xmas .route a.active .dot { border-color: var(--red); }
-
 /* sleigh on the portrait */
 html.xmas .xmas-sleigh {
-  display: block; position: absolute; z-index: 3; width: 46%; left: -9%; bottom: 3%;
+  display: block; position: absolute; z-index: 3; width: 52%; left: -12%; bottom: 2%;
   transform: rotate(-8deg); pointer-events: none;
 }
 html.xmas .xmas-sleigh img { display: block; width: 100%; height: auto; }
+@media (max-width: 520px) { html.xmas .xmas-sleigh { left: -3%; width: 44%; } }
 
-/* snow toggle: top bar on phones, under the rail on desktop */
-html.xmas .snow-btn { display: grid; }
-html.xmas .snow-btn[hidden] { display: none; }
-html.xmas .snow-btn[aria-pressed="false"] { color: var(--muted); }
-html.xmas .rail-snow { display: none; }
-@media (min-width: 1000px) {
-  html.xmas .snow-btn { display: none; }
-  html.xmas .rail-snow { display: block; bottom: calc(6vh + 40px); }
-  html.xmas .rail-snow[hidden] { display: none; }
-}
+/* snow toggle in the top bar */
+html.xmas .icon-btn.js-snow { display: grid; }
+html.xmas .icon-btn.js-snow[hidden] { display: none; }
+html.xmas .icon-btn.js-snow[aria-pressed="false"] { color: var(--muted); }
 
 /* footer greeting */
 html.xmas .xmas-note { display: block; margin-top: 10px; color: var(--red); }

@@ -7,8 +7,8 @@
   <title>Victor Tarra | Information Systems Undergraduate</title>
   <meta name="description" content="Portfolio of Victor Tarra, an Information Systems student at De La Salle College of Saint Benilde. Selected academic projects, certifications, and GitHub activity." />
   <meta name="author" content="Victor Tarra" />
-  <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0E131C" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1312" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://tarravictor.github.io/MyPortfolio/" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m3/v9xclebGPZrEqSOg/mvUuJF/owQPWjVMjzly1fbo=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-Y8M2nyVjJnbpSzcmLPBDqtbo3uvzaY9uq6XXH+BQgis='; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data: https://ghchart.rshah.org https://avatars.githubusercontent.com https://placehold.co; frame-src https://form.jotform.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -53,7 +53,7 @@
   <link rel="manifest" href="site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="christmas.css" />
   <script src="christmas.js"></script>
@@ -73,75 +73,66 @@
   <a href="#main" class="skip">Skip to content</a>
 
   <header class="topbar">
-    <a href="#top" class="mark" aria-label="Victor Tarra, back to top">VT</a>
-    <span class="now-at" id="now-at" aria-hidden="true">Start</span>
-    <button type="button" class="theme-btn snow-btn js-snow xmas-only" aria-pressed="true" aria-label="Turn snow off"><svg class="ic"><use href="#i-snow"/></svg></button>
-    <button type="button" class="theme-btn js-theme" aria-label="Switch to dark theme"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
+    <div class="topbar-inner">
+      <a href="#top" class="mark" aria-label="Victor Tarra, back to top">Victor Tarra</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#about" data-station="about">About</a>
+        <a href="#projects" data-station="projects">Projects</a>
+        <a href="#credentials" data-station="credentials">Credentials</a>
+        <a href="#contact" data-station="contact" class="nav-cta">Contact</a>
+      </nav>
+      <div class="tools">
+        <button type="button" class="icon-btn js-snow xmas-only" aria-pressed="true" aria-label="Turn snow off"><svg class="ic"><use href="#i-snow"/></svg></button>
+        <button type="button" class="icon-btn js-theme" aria-label="Switch to dark theme"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
+      </div>
+    </div>
   </header>
-
-  <!-- Route map: each section is a station on one line -->
-  <nav class="route" aria-label="Sections">
-    <div class="route-track" aria-hidden="true"><div class="route-fill" id="route-fill"></div></div>
-    <ol>
-      <li><a href="#top" data-station="top"><span class="dot"></span><span class="label">Start</span></a></li>
-      <li><a href="#about" data-station="about"><span class="dot"></span><span class="label">About</span></a></li>
-      <li><a href="#projects" data-station="projects"><span class="dot"></span><span class="label">Projects</span></a></li>
-      <li><a href="#credentials" data-station="credentials"><span class="dot"></span><span class="label">Credentials</span></a></li>
-      <li><a href="#contact" data-station="contact"><span class="dot"></span><span class="label">Contact</span></a></li>
-    </ol>
-    <button type="button" class="rail-theme rail-snow js-snow xmas-only" aria-pressed="true" aria-label="Turn snow off"><span class="snow-label">Snow: on</span></button>
-    <button type="button" class="rail-theme js-theme" aria-label="Switch to dark theme"><span class="theme-label">Dark theme</span></button>
-  </nav>
 
   <main id="main" tabindex="-1">
 
-    <section id="top" class="hero" aria-labelledby="name">
+    <section id="top" class="hero wrap" aria-labelledby="name">
       <div class="hero-text">
         <p class="xmas-greet xmas-only"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span class="js-xmas-msg">Merry Christmas · 2026</span><span class="xmas-count js-xmas-count"></span></p>
-        <h1 id="name" class="hero-name"><span>Victor</span> <span>Tarra</span></h1>
-        <p class="hero-lede">Information Systems student at De La Salle College of Saint Benilde, interested in web development, UI/UX, and system design.</p>
+        <p class="badge"><span class="badge-dot" aria-hidden="true"></span>Information Systems Undergraduate</p>
+        <h1 id="name" class="hero-name">Victor<br />Tarra</h1>
+        <p class="hero-lede">I study Information Systems at De La Salle–College of Saint Benilde and build web apps, prototypes and the systems behind them.</p>
         <p class="actions">
-          <a href="#projects" class="btn">See my projects</a>
-          <a href="mailto:tarravdc@proton.me" class="text-link">tarravdc@proton.me</a>
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="mailto:tarravdc@proton.me" class="btn btn-ghost">tarravdc@proton.me</a>
         </p>
       </div>
       <div class="portrait">
-        <span class="portrait-ring" aria-hidden="true"></span>
         <span class="xmas-sleigh xmas-only" aria-hidden="true"><picture><source type="image/webp" srcset="sleigh.webp 1x, sleigh@2x.webp 2x" /><img src="sleigh.png" alt="" width="596" height="304" decoding="async" /></picture></span>
-        <div class="portrait-clip">
+        <div class="portrait-card">
           <picture>
-            <source type="image/webp" srcset="portrait-cutout-560.webp 560w, portrait-cutout.webp 900w" sizes="(min-width: 1000px) 400px, (min-width: 760px) 40vw, 80vw" />
+            <source type="image/webp" srcset="portrait-cutout-560.webp 560w, portrait-cutout.webp 900w" sizes="(min-width: 1000px) 420px, 80vw" />
             <img src="portrait-cutout.png" alt="Portrait of Victor Tarra" fetchpriority="high" decoding="async" width="900" height="900" />
           </picture>
         </div>
       </div>
     </section>
 
-    <section id="about" class="station" aria-labelledby="about-title">
-      <h2 id="about-title">About</h2>
-      <div class="station-body">
-        <p class="statement">I'm working toward a Bachelor of Science in Information Systems at De La Salle–College of Saint Benilde. I like figuring out how a process works, then building the system that makes it easier.</p>
-        <dl class="about-list">
-          <div><dt>Focus</dt><dd>Certifications, software development, continuous learning</dd></div>
-          <div><dt>Interests</dt><dd>Web development, UI/UX design, system design</dd></div>
-        </dl>
-
-        <h3 class="sub" id="skills">Skills</h3>
-        <dl class="about-list skills">
-          <div><dt>Languages</dt><dd>C#, Java, Python, HTML, CSS, JavaScript</dd></div>
-          <div><dt>Frameworks</dt><dd>ASP.NET Core MVC, Next.js, React, Bootstrap</dd></div>
-          <div><dt>Design</dt><dd>Figma, high-fidelity prototypes</dd></div>
-          <div><dt>Foundations</dt><dd>Object-oriented programming, data structures, business process and system design</dd></div>
-          <div><dt>Ways of working</dt><dd>Agile basics, Git and GitHub, team projects</dd></div>
-          <div><dt>Hardware</dt><dd>Computer systems servicing (TESDA NC II)</dd></div>
-        </dl>
+    <section id="about" class="wrap section" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 id="about-title">About</h2>
+        <p class="statement">I like figuring out how a process works, then building the system that makes it easier. My focus is certifications, software development and continuous learning.</p>
+      </div>
+      <div class="tiles" id="skills">
+        <div class="tile"><p class="tile-label">Languages</p><p>C#, Java, Python, HTML, CSS, JavaScript</p></div>
+        <div class="tile"><p class="tile-label">Frameworks</p><p>ASP.NET Core MVC, Next.js, React, Bootstrap</p></div>
+        <div class="tile"><p class="tile-label">Design</p><p>Figma, high-fidelity prototypes</p></div>
+        <div class="tile"><p class="tile-label">Foundations</p><p>Object-oriented programming, data structures, business process and system design</p></div>
+        <div class="tile"><p class="tile-label">Ways of working</p><p>Agile basics, Git and GitHub, team projects</p></div>
+        <div class="tile"><p class="tile-label">Hardware</p><p>Computer systems servicing (TESDA NC II)</p></div>
       </div>
     </section>
 
-    <section id="projects" class="station" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <div class="station-body">
+    <section id="projects" class="wrap section" aria-labelledby="projects-title">
+      <div class="section-head row">
+        <h2 id="projects-title">Selected projects</h2>
         <p class="intro">School and personal projects, newest first.</p>
+      </div>
+      <div class="project-grid">
 
         <article class="project">
           <button type="button" class="shot" data-href="https://tarravictor.github.io/EvenFold-FINANCE/" data-title="EvenFold FINANCE" data-full="evenfold-preview.webp" aria-label="View larger screenshot of EvenFold FINANCE">
@@ -302,14 +293,16 @@
       </div>
     </section>
 
-    <section id="credentials" class="station" aria-labelledby="cred-title">
-      <h2 id="cred-title">Credentials</h2>
-      <div class="station-body">
+    <section id="credentials" class="band" aria-labelledby="cred-title">
+      <div class="wrap section">
+      <h2 id="cred-title" class="visually-hidden">Credentials</h2>
+      <div class="cred-grid">
+      <div class="cred-col">
 
         <h3 class="sub">Education</h3>
-        <ol class="timeline">
+        <ol class="edu">
           <li class="now">
-            <img class="seal" id="seal-dlscsb" src="dlscsb.svg" alt="" width="48" height="48" loading="lazy" />
+            <img class="seal" id="seal-dlscsb" src="dlscsb-seal.png" alt="" width="64" height="64" loading="lazy" />
             <div>
               <p class="what">De La Salle–College of Saint Benilde</p>
               <p class="detail">Bachelor of Science in Information Systems</p>
@@ -317,7 +310,7 @@
             <p class="when">2025–2030</p>
           </li>
           <li>
-            <img class="seal" id="seal-sbca" src="sbca.png" alt="" width="48" height="48" loading="lazy" />
+            <img class="seal" id="seal-sbca" src="sbca.png" alt="" width="64" height="64" loading="lazy" />
             <div>
               <p class="what">San Beda College Alabang</p>
               <p class="detail">TVL–ICT Computer Programming with Computer Systems Servicing</p>
@@ -325,82 +318,94 @@
             <p class="when">2022–2025</p>
           </li>
         </ol>
-
+      </div>
+      <div class="cred-col wide">
         <h3 class="sub">Certificates</h3>
         <table class="certs">
           <thead class="visually-hidden"><tr><th>Certificate</th><th>Issued by</th><th>Date</th><th>Link</th></tr></thead>
           <tbody>
             <tr>
-              <td class="c-name"><img src="tesda-logo.png" alt="" loading="lazy" width="28" height="28" />Fundamentals of Artificial Intelligence</td>
+              <td class="c-name"><span class="c-n"><img src="tesda-logo.png" alt="" loading="lazy" width="48" height="48" /><span>Fundamentals of Artificial Intelligence</span></span></td>
               <td class="c-org">TESDA Online Program</td>
               <td class="c-date">Dec 2026</td>
               <td class="c-link"><button type="button" class="c-view js-cert" data-cert="ai" aria-label="View Fundamentals of Artificial Intelligence certificate">View</button></td>
             </tr>
             <tr>
-              <td class="c-name"><img src="tesda-logo.png" alt="" loading="lazy" width="28" height="28" />National Certificate II in Computer Systems Servicing</td>
+              <td class="c-name"><span class="c-n"><img src="tesda-logo.png" alt="" loading="lazy" width="48" height="48" /><span>National Certificate II in Computer Systems Servicing</span></span></td>
               <td class="c-org">TESDA</td>
               <td class="c-date">Mar 2025<span> valid until Mar 2030</span></td>
               <td class="c-link"><button type="button" class="c-view js-cert" data-cert="nc2" aria-label="View National Certificate II certificate">View</button></td>
             </tr>
             <tr>
-              <td class="c-name"><img src="anthropic-logo.png" alt="" loading="lazy" width="28" height="28" />Claude Platform 101</td>
+              <td class="c-name"><span class="c-n"><img class="logo-mono" src="anthropic-logo.png" alt="" loading="lazy" width="48" height="48" /><span>Claude Platform 101</span></span></td>
               <td class="c-org">Anthropic</td>
               <td class="c-date">Jul 2026</td>
               <td class="c-link"><a href="https://verify.skilljar.com/c/xs5cea5qj36u" target="_blank" rel="noopener noreferrer" aria-label="Verify Claude Platform 101">Verify</a></td>
             </tr>
             <tr>
-              <td class="c-name"><img src="atlassian-logo.svg" alt="" loading="lazy" width="28" height="28" />Get started with Agile</td>
+              <td class="c-name"><span class="c-n"><img src="atlassian-logo.svg" alt="" loading="lazy" width="48" height="48" /><span>Get started with Agile</span></span></td>
               <td class="c-org">Atlassian</td>
               <td class="c-date">Sep 2026</td>
               <td class="c-link"><a href="https://community.atlassian.com/learning/course/learn-agile-fundamentals" target="_blank" rel="noopener noreferrer" aria-label="Verify Get started with Agile">Verify</a></td>
             </tr>
             <tr>
-              <td class="c-name"><img src="google-logo.png" alt="" loading="lazy" width="28" height="28" />AI Fundamentals</td>
+              <td class="c-name"><span class="c-n"><img src="google-logo.png" alt="" loading="lazy" width="48" height="48" /><span>AI Fundamentals</span></span></td>
               <td class="c-org">Google</td>
               <td class="c-date">May 2026</td>
               <td class="c-link"><a href="https://www.coursera.org/account/accomplishments/verify/2HVX7AD55M5G" target="_blank" rel="noopener noreferrer" aria-label="Verify AI Fundamentals">Verify</a></td>
             </tr>
             <tr>
-              <td class="c-name"><img src="freecodecamp-logo.svg" alt="" loading="lazy" width="28" height="28" />Legacy Responsive Web Design V8</td>
+              <td class="c-name"><span class="c-n"><img class="logo-mono" src="freecodecamp-logo.svg" alt="" loading="lazy" width="48" height="48" /><span>Legacy Responsive Web Design V8</span></span></td>
               <td class="c-org">freeCodeCamp</td>
               <td class="c-date">Jun 2023</td>
               <td class="c-link"><a href="https://www.freecodecamp.org/certification/tarravictor/responsive-web-design" target="_blank" rel="noopener noreferrer" aria-label="Verify Legacy Responsive Web Design">Verify</a></td>
             </tr>
             <tr>
-              <td class="c-name"><img src="code-cred.jpg" alt="" loading="lazy" width="28" height="28" />CodeCred</td>
+              <td class="c-name"><span class="c-n"><img src="code-cred.jpg" alt="" loading="lazy" width="48" height="48" /><span>CodeCred</span></span></td>
               <td class="c-org">Sir Bryl Lim</td>
               <td class="c-date">Mar 2026</td>
               <td class="c-link"><a href="https://www.codecred.dev/verify/9bf28ee4-9af4-4ae7-bde2-7be6ca0adc53" target="_blank" rel="noopener noreferrer" aria-label="Verify CodeCred">Verify</a></td>
             </tr>
           </tbody>
         </table>
+      </div>
+      </div>
 
+      <div class="cred-grid more">
+      <div class="cred-col wide">
         <h3 class="sub">GitHub</h3>
         <p class="gh-head"><a class="text-link" href="https://github.com/tarravictor" target="_blank" rel="noopener noreferrer">@tarravictor</a> <span>Contributions in <span id="github-year">2026</span></span></p>
         <a class="gh-chart" href="https://github.com/tarravictor" target="_blank" rel="noopener noreferrer" aria-label="GitHub contribution graph for tarravictor">
           <img src="https://ghchart.rshah.org/2D4FB8/tarravictor" alt="" loading="lazy" decoding="async" width="663" height="104" />
         </a>
 
+      </div>
+      <div class="cred-col">
         <h3 class="sub">Leadership and organizations</h3>
         <ul class="orgs">
           <li>
-            <img src="https://avatars.githubusercontent.com/u/307073638?s=200&v=4" alt="" loading="lazy" decoding="async" width="28" height="28" />
+            <img src="https://avatars.githubusercontent.com/u/307073638?s=200&v=4" alt="" loading="lazy" decoding="async" width="48" height="48" />
             <a href="https://github.com/CSB-DSTALGO" target="_blank" rel="noopener noreferrer">CSB-DSTALGO</a>
             <span>GitHub organization</span>
           </li>
           <li>
-            <img src="BIOS-LOGO.jpg" alt="" loading="lazy" decoding="async" width="28" height="28" />
+            <img src="BIOS-LOGO.jpg" alt="" loading="lazy" decoding="async" width="48" height="48" />
             <a href="https://www.facebook.com/profile.php?id=61564322653486" target="_blank" rel="noopener noreferrer">Bedan ICT Oriented Society (BIOS)</a>
             <span>Treasurer, SBCA-THS, A.Y. 2024–2025</span>
           </li>
         </ul>
       </div>
+      </div>
+      </div>
     </section>
 
-    <section id="contact" class="station contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <div class="station-body">
-        <p class="intro">Have a project, a collaboration, or a question? Send me an email.</p>
+    <section id="contact" class="wrap section" aria-labelledby="contact-title">
+      <div class="contact-card">
+        <div class="contact-text">
+          <h2 id="contact-title">Let's work together.</h2>
+          <p class="intro">Have a project, a collaboration, or a question? Send me an email.</p>
+        </div>
+        <div class="contact-actions">
         <p class="email-row">
           <a class="email" href="mailto:tarravdc@proton.me">tarravdc@proton.me</a>
           <button id="copy-email" type="button" class="copy-btn">Copy</button>
@@ -410,6 +415,7 @@
           <a href="https://github.com/tarravictor" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://form.jotform.com/262283000382043" target="_blank" rel="noopener noreferrer">Contact form</a>
         </p>
+        </div>
         <details id="form-details" class="form-details">
           <summary>Send a message from this page</summary>
           <div id="jotform-container"></div>
