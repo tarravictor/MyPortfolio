@@ -168,7 +168,8 @@
     const clean = v => String(v || '').replace(/[\r\n]+/g, ' ').trim();
     const btn = form.querySelector('.cvreq-submit');
     const btnLabel = btn.querySelector('span');
-    const ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+    const ENDPOINT = 'https://api.web3forms.com/submit';
+    const ACCESS_KEY = '2af0f4a2-50a9-4ba8-91da-0a2e13efc85e'; // public Web3Forms key (safe to ship)
     form.addEventListener('submit', async e => {
       e.preventDefault();
       const f = form.elements;
@@ -184,18 +185,21 @@
       err.textContent = '';
       const org = clean(f.org.value), role = clean(f.role.value), msg = String(f.message.value || '').trim().slice(0, 600);
       const payload = {
+        access_key: ACCESS_KEY,
+        subject: 'CV access request: ' + name + (org ? ' (' + org + ')' : ''),
+        from_name: 'Portfolio CV request',
+        replyto: email,
         Name: name, Email: email,
         'Company or school': org || '—', Role: role || '—',
         Reason: reason, Message: msg || '—',
-        _subject: 'CV access request: ' + name + (org ? ' (' + org + ')' : ''),
-        _replyto: email, _template: 'table', _captcha: 'false'
+        botcheck: false
       };
       btn.disabled = true; btnLabel.textContent = 'Sending…';
       const slow = setTimeout(() => { btnLabel.textContent = 'Still sending, please wait…'; }, 6000);
       try {
         const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'send failed');
+        if (!res.ok || data.success === false || String(data.success) === 'false') throw new Error(data.message || 'send failed');
         document.getElementById('cvreq-who').textContent = name.split(' ')[0];
         document.getElementById('cvreq-to').textContent = email;
         form.reset();
@@ -204,9 +208,7 @@
       } catch (ex) {
         const why = String(ex && ex.message || '');
         if (why) console.warn('CV request:', why);
-        err.textContent = /activat/i.test(why)
-          ? 'Requests aren’t switched on yet. Please email me at ' + TO + ' for now.'
-          : 'Sorry, your request couldn’t be sent. Please check your connection and try again, or email me at ' + TO + '.';
+        err.textContent = 'Sorry, your request couldn’t be sent. Please check your connection and try again, or email me at ' + TO + '.';
       } finally {
         clearTimeout(slow);
         btn.disabled = false; btnLabel.textContent = 'Request access';

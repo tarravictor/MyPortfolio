@@ -8,7 +8,7 @@ If you find a security issue, please email **victordanielle.tarra@gmail.com** wi
 
 ## How the site is protected
 
-- **Content Security Policy** on every page: scripts, styles and fonts load only from this site. Inline scripts are allowed only by exact hash. Plugins, workers, media and form posts are blocked, and the only outside services are the GitHub contribution chart image, the Jotform contact form and FormSubmit, which delivers CV requests by email.
+- **Content Security Policy** on every page: scripts, styles and fonts load only from this site. Inline scripts are allowed only by exact hash. Plugins, workers, media and form posts are blocked, and the only outside services are the GitHub contribution chart image, the Jotform contact form and Web3Forms, which delivers CV requests by email.
 - **Trusted Types** are required, so the browser blocks script-injection sinks such as `innerHTML`.
 - **No third-party fonts or trackers.** Fonts are self-hosted, and there are no analytics or cookies.
 - **HTTPS only.** GitHub Pages serves the site over HTTPS, and the policy upgrades any insecure request.
