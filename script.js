@@ -146,6 +146,63 @@
   pb?.addEventListener('click', e => { if (e.target === pb) pb.close(); });
   pb?.addEventListener('close', () => opener?.focus());
 
+
+  // ----- CV access request (the CV is shared by email on request) -----
+  const cvd = document.getElementById('cvreq');
+  if (cvd) {
+    const form = document.getElementById('cvreq-form');
+    const err = document.getElementById('cvreq-error');
+    const stepForm = document.getElementById('cvreq-form-step');
+    const stepDone = document.getElementById('cvreq-done');
+    let cvOpener = null, lastText = '';
+    const TO = 'victordanielle.tarra@gmail.com';
+    const reset = () => { stepForm.hidden = false; stepDone.hidden = true; err.textContent = ''; };
+    document.querySelectorAll('.js-cvreq').forEach(b => b.addEventListener('click', () => {
+      cvOpener = b; reset();
+      if (cvd.showModal) { cvd.showModal(); cvd.scrollTop = 0; setTimeout(() => document.getElementById('cv-name')?.focus(), 60); }
+      else location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('CV access request');
+    }));
+    cvd.querySelectorAll('.js-cvreq-close').forEach(b => b.addEventListener('click', () => cvd.close()));
+    cvd.addEventListener('click', e => { if (e.target === cvd) cvd.close(); });
+    cvd.addEventListener('close', () => cvOpener?.focus());
+    const clean = v => String(v || '').replace(/[\r\n]+/g, ' ').trim();
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = form.elements;
+      const name = clean(f.name.value), email = clean(f.email.value), reason = clean(f.reason.value);
+      let bad = null;
+      if (!name) bad = [f.name, 'Please enter your full name.'];
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad = [f.email, 'Please enter a valid email address.'];
+      else if (!reason) bad = [f.reason, 'Please choose a reason.'];
+      else if (!document.getElementById('cv-consent').checked) bad = [document.getElementById('cv-consent'), 'Please agree to the privacy note.'];
+      [f.name, f.email, f.reason].forEach(el => el.removeAttribute('aria-invalid'));
+      if (bad) { err.textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return; }
+      err.textContent = '';
+      const org = clean(f.org.value), role = clean(f.role.value), msg = String(f.message.value || '').trim();
+      lastText = [
+        'Hi Victor,', '',
+        'I would like to request access to your CV.', '',
+        'Name: ' + name,
+        'Email: ' + email,
+        org ? 'Company or school: ' + org : null,
+        role ? 'Role: ' + role : null,
+        'Reason: ' + reason,
+        msg ? '' : null, msg ? 'Message: ' + msg : null,
+        '', 'Thank you!'
+      ].filter(x => x !== null).join('\n');
+      const subject = 'CV access request: ' + name + (org ? ' (' + org + ')' : '');
+      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastText);
+      stepForm.hidden = true; stepDone.hidden = false;
+    });
+    const copyReq = cvd.querySelector('.js-cvreq-copy');
+    copyReq?.addEventListener('click', async () => {
+      const label = copyReq.lastChild;
+      try { await navigator.clipboard.writeText('To: ' + TO + '\n\n' + lastText); label.textContent = 'Copied'; }
+      catch (_) { label.textContent = 'Copy failed'; }
+      setTimeout(() => { label.textContent = 'Copy request'; }, 2500);
+    });
+  }
+
   // ----- Copy email -----
   const toast = document.getElementById('toast');
   const copyBtn = document.getElementById('copy-email');

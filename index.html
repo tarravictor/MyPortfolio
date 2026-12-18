@@ -55,12 +55,20 @@
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="style.css?v=20261217i" />
-  <script src="script.js?v=20261217i" defer></script>
-  <script src="certs.js?v=20261217i" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261218a" />
+  <script src="script.js?v=20261218a" defer></script>
+  <script src="certs.js?v=20261218a" defer></script>
 </head>
 <body>
   <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <rect width="8" height="6" x="8" y="12" rx="1" />
+  <path d="M10 12v-2a2 2 0 1 1 4 0v2" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></symbol>
     <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
   <polyline points="7 10 12 15 17 10" />
   <line x1="12" x2="12" y1="15" y2="3" /></symbol>
@@ -132,7 +140,7 @@
         <p class="hero-lede">I study Information Systems at <strong class="em-school">De La Salle–College of Saint Benilde</strong> and build web apps, prototypes and the systems behind them.</p>
         <p class="actions">
           <a href="#projects" class="btn btn-primary">See my projects</a>
-          <a href="cv.html?v=4" class="btn btn-ghost btn-cv" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a>
+          <button type="button" class="btn btn-ghost btn-cv js-cvreq" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>View CV</button>
           <a href="mailto:victordanielle.tarra@gmail.com" class="btn-icon" aria-label="Email me"><svg class="ic"><use href="#i-mail"/></svg></a>
           <a href="https://github.com/tarravictor" class="btn-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ic"><use href="#i-github"/></svg></a>
           <a href="https://linkedin.com/in/tarravictor" class="btn-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ic"><use href="#i-linkedin"/></svg></a>
@@ -484,7 +492,7 @@
           <a href="https://linkedin.com/in/tarravictor" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://github.com/tarravictor" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://form.jotform.com/262283000382043" target="_blank" rel="noopener noreferrer">Contact form</a>
-          <a href="cv.html?v=4" target="_blank" rel="noopener">Download CV</a>
+          <button type="button" class="linkish js-cvreq" aria-haspopup="dialog">View CV</button>
         </p>
         </div>
         <details id="form-details" class="form-details">
@@ -517,7 +525,7 @@
           <li><a href="https://linkedin.com/in/tarravictor" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="https://github.com/tarravictor" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="mailto:victordanielle.tarra@gmail.com">Email</a></li>
-          <li><a href="cv.html?v=4" target="_blank" rel="noopener">Download CV</a></li>
+          <li><button type="button" class="linkish js-cvreq" aria-haspopup="dialog">View CV</button></li>
         </ul>
       </div>
       <div class="footer-bottom">
@@ -526,6 +534,57 @@
       </div>
     </div>
   </footer>
+
+  <dialog id="cvreq" class="cvreq" aria-labelledby="cvreq-title">
+    <button type="button" class="cvreq-close js-cvreq-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="cvreq-grid">
+    <figure class="cvreq-preview">
+      <img src="cv-preview.webp" alt="Blurred preview of Victor Tarra’s one-page CV" width="520" height="735" decoding="async" />
+      <figcaption><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Locked · request to view</figcaption>
+    </figure>
+    <div class="cvreq-main">
+    <div class="cvreq-step" id="cvreq-form-step">
+      <h2 id="cvreq-title">Request access to my CV</h2>
+      <p class="cvreq-intro">My CV is shared on request. Tell me a little about yourself and I’ll email it to you once I’ve reviewed your request.</p>
+      <form id="cvreq-form" novalidate>
+        <div class="field-row">
+          <div class="field"><label for="cv-name">Full name <span aria-hidden="true">*</span></label><input id="cv-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
+          <div class="field"><label for="cv-email">Email <span aria-hidden="true">*</span></label><input id="cv-email" name="email" type="email" autocomplete="email" required maxlength="120" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="cv-org">Company or school</label><input id="cv-org" name="org" type="text" autocomplete="organization" maxlength="100" /></div>
+          <div class="field"><label for="cv-role">Your role</label><input id="cv-role" name="role" type="text" autocomplete="organization-title" maxlength="80" placeholder="e.g. Recruiter" /></div>
+        </div>
+        <div class="field"><label for="cv-reason">Reason <span aria-hidden="true">*</span></label>
+          <select id="cv-reason" name="reason" required>
+            <option value="">Choose one</option>
+            <option>Internship opportunity</option>
+            <option>Job opportunity</option>
+            <option>Project or collaboration</option>
+            <option>Academic or school requirement</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field"><label for="cv-msg">Message <span class="opt">(optional)</span></label><textarea id="cv-msg" name="message" rows="3" maxlength="600"></textarea></div>
+        <label class="check"><input id="cv-consent" type="checkbox" required /> <span>I agree that my details are used only to reply to this request. <a href="privacy.html#cv" target="_blank" rel="noopener noreferrer">Privacy policy</a></span></label>
+        <p class="form-error" id="cvreq-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary cvreq-submit"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Request access</button>
+        <p class="cvreq-note">Your email app will open with the request ready to send to victordanielle.tarra@gmail.com.</p>
+      </form>
+    </div>
+    <div class="cvreq-step" id="cvreq-done" hidden>
+      <span class="cvreq-badge ok" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+      <h2>Almost done</h2>
+      <p class="cvreq-intro">Your email app should now be open with your request. Press <b>Send</b>, and I’ll reply with my CV after I review it.</p>
+      <p class="cvreq-intro">Email app didn’t open? Copy the request and send it to <a href="mailto:victordanielle.tarra@gmail.com">victordanielle.tarra@gmail.com</a>.</p>
+      <div class="cvreq-actions">
+        <button type="button" class="btn btn-ghost js-cvreq-copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy request</button>
+        <button type="button" class="btn btn-primary js-cvreq-close">Done</button>
+      </div>
+    </div>
+    </div>
+    </div>
+  </dialog>
 
   <dialog id="projbox" class="projbox" aria-labelledby="projbox-title">
     <button type="button" class="projbox-close" id="projbox-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>

@@ -697,3 +697,59 @@ body { font-size: 16px; }
 .footer-legal a { text-underline-offset: 3px; display: inline-block; padding: 10px 0; margin: -10px 0; }
 @media (max-width: 760px) { .footer-bottom { flex-direction: column; align-items: flex-start; } .footer-legal { text-align: left; } }
 @media (max-width: 760px) { .footer { padding-bottom: 84px; } }
+
+/* ---------- CV request pop-up ---------- */
+.linkish { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.socials .linkish { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-dark); text-decoration-color: #8CC5A3; }
+.footer .linkish { color: var(--muted); text-decoration: none; padding: 6px 0; }
+.footer .linkish:hover { color: var(--ink); }
+.cvreq { width: min(880px, calc(100vw - 24px)); max-height: calc(100svh - 24px); padding: 0; border: 0; border-radius: 24px; background: var(--card); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+.cvreq::backdrop { background: rgba(10, 14, 12, .72); backdrop-filter: blur(4px); }
+.cvreq[open] { animation: pop-in .38s var(--ease); }
+.cvreq-close { position: absolute; top: 12px; right: 12px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: var(--soft); color: var(--ink); cursor: pointer; }
+.cvreq-close:hover { background: var(--line); }
+.cvreq-close .ic { width: 18px; height: 18px; }
+.cvreq-grid { display: grid; grid-template-columns: 300px 1fr; }
+.cvreq-preview { position: relative; margin: 0; padding: 28px; background: var(--soft); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.cvreq-preview img { width: 100%; border-radius: 6px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.cvreq-preview figcaption { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: rgba(20, 24, 26, .86); color: #fff; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.cvreq-preview figcaption .ic { width: 16px; height: 16px; }
+.cvreq-main { padding: 32px clamp(20px, 4vw, 36px) 28px; min-width: 0; }
+.cvreq-badge { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-tint); color: var(--accent-ink); margin-bottom: 12px; }
+.cvreq-badge .ic { width: 22px; height: 22px; }
+.cvreq-badge.ok { background: var(--blue); color: var(--on-blue); }
+.cvreq h2 { font-size: clamp(24px, 3vw, 30px); font-weight: 700; line-height: 1.1; letter-spacing: -.03em; padding-right: 40px; }
+.cvreq-intro { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+#cvreq-form { margin-top: 18px; display: grid; gap: 12px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.field label span { color: #B3261E; }
+.field .opt { color: var(--muted); font-weight: 400; }
+.field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; font-size: 15px; transition: border-color .2s, box-shadow .2s; }
+.field textarea { min-height: 84px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 20%, transparent); }
+.field [aria-invalid="true"] { border-color: #B3261E; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+.check input { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--blue); }
+.check a { color: var(--blue); }
+.form-error { min-height: 0; color: #B3261E; font-size: 14px; font-weight: 600; }
+.form-error:empty { display: none; }
+.cvreq-submit { gap: 8px; width: 100%; }
+.cvreq-submit .ic, .cvreq-actions .ic { width: 18px; height: 18px; }
+.cvreq-note { font-size: 12.5px; color: var(--muted); text-align: center; }
+.cvreq-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.cvreq-actions .btn { gap: 8px; flex: 1 1 160px; }
+.cvreq-intro a { color: var(--blue); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .field label span, :root:not([data-theme="light"]) .form-error { color: #FF8A80; } }
+:root[data-theme="dark"] .field label span, :root[data-theme="dark"] .form-error { color: #FF8A80; }
+@media (max-width: 760px) {
+  .cvreq-grid { grid-template-columns: 1fr; }
+  .cvreq-preview { padding: 20px 20px 0; height: 190px; align-items: flex-start; }
+  .cvreq-preview img { width: 64%; max-width: 240px; }
+  .cvreq-preview figcaption { top: auto; bottom: 18px; transform: translateX(-50%); }
+  .cvreq-main { padding: 22px 18px 22px; }
+  .field-row { grid-template-columns: 1fr; }
+}
+@media print { .cvreq { display: none !important; } }
+.cvreq-actions .btn-ghost { background: transparent; color: var(--ink); }
