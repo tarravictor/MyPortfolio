@@ -200,8 +200,12 @@
         form.reset();
         stepForm.hidden = true; stepDone.hidden = false;
         stepDone.querySelector('.js-cvreq-close')?.focus();
-      } catch (_) {
-        err.textContent = 'Sorry, your request couldn’t be sent. Please check your connection and try again, or email me at ' + TO + '.';
+      } catch (ex) {
+        const why = String(ex && ex.message || '');
+        if (why) console.warn('CV request:', why);
+        err.textContent = /activat/i.test(why)
+          ? 'Requests aren’t switched on yet. Please email me at ' + TO + ' for now.'
+          : 'Sorry, your request couldn’t be sent. Please check your connection and try again, or email me at ' + TO + '.';
       } finally {
         btn.disabled = false; btnLabel.textContent = 'Request access';
       }
