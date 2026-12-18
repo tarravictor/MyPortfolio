@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0F1312" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://tarravictor.github.io/MyPortfolio/" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m3/v9xclebGPZrEqSOg/mvUuJF/owQPWjVMjzly1fbo=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-Y8M2nyVjJnbpSzcmLPBDqtbo3uvzaY9uq6XXH+BQgis='; style-src 'self'; font-src 'self'; img-src 'self' data: https://ghchart.rshah.org; frame-src https://form.jotform.com; connect-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m3/v9xclebGPZrEqSOg/mvUuJF/owQPWjVMjzly1fbo=' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-Y8M2nyVjJnbpSzcmLPBDqtbo3uvzaY9uq6XXH+BQgis='; style-src 'self'; font-src 'self'; img-src 'self' data: https://ghchart.rshah.org; frame-src https://form.jotform.com; connect-src https://formsubmit.co; media-src 'none'; worker-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests; require-trusted-types-for 'script'; trusted-types 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <meta property="og:type" content="website" />
@@ -55,9 +55,9 @@
   <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="style.css?v=20261218b" />
-  <script src="script.js?v=20261218b" defer></script>
-  <script src="certs.js?v=20261218b" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261218c" />
+  <script src="script.js?v=20261218c" defer></script>
+  <script src="certs.js?v=20261218c" defer></script>
 </head>
 <body>
   <svg class="sprite" width="0" height="0" aria-hidden="true">
@@ -567,20 +567,20 @@
         </div>
         <div class="field"><label for="cv-msg">Message <span class="opt">(optional)</span></label><textarea id="cv-msg" name="message" rows="3" maxlength="600"></textarea></div>
         <label class="check"><input id="cv-consent" type="checkbox" required /> <span>I agree that my details are used only to reply to this request. <a href="privacy.html#cv" target="_blank" rel="noopener noreferrer">Privacy policy</a></span></label>
+        <div class="hp" aria-hidden="true"><label for="cv-hp">Leave this empty</label><input id="cv-hp" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>
         <p class="form-error" id="cvreq-error" role="alert"></p>
-        <button type="submit" class="btn btn-primary cvreq-submit"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Request access</button>
-        <p class="cvreq-note">Your email app will open with the request ready to send to victordanielle.tarra@gmail.com.</p>
+        <button type="submit" class="btn btn-primary cvreq-submit"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Request access</span></button>
+        <p class="cvreq-note">Your request is sent straight to me. I’ll reply by email.</p>
       </form>
     </div>
     <div class="cvreq-step" id="cvreq-done" hidden>
       <span class="cvreq-badge ok" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
-      <h2>Almost done</h2>
-      <p class="cvreq-intro">Your email app should now be open with your request. Press <b>Send</b>, and I’ll reply with my CV after I review it.</p>
-      <p class="cvreq-intro">Email app didn’t open? Copy the request and send it to <a href="mailto:victordanielle.tarra@gmail.com">victordanielle.tarra@gmail.com</a>.</p>
+      <h2>Request sent</h2>
+      <p class="cvreq-intro">Thank you, <span id="cvreq-who">there</span>. I’ve received your request and will email my CV to <b id="cvreq-to"></b> after I review it.</p>
       <div class="cvreq-actions">
-        <button type="button" class="btn btn-ghost js-cvreq-copy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy request</button>
         <button type="button" class="btn btn-primary js-cvreq-close">Done</button>
       </div>
+    </div>
     </div>
     </div>
     </div>

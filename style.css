@@ -753,3 +753,5 @@ body { font-size: 16px; }
 }
 @media print { .cvreq { display: none !important; } }
 .cvreq-actions .btn-ghost { background: transparent; color: var(--ink); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cvreq-submit[disabled] { opacity: .7; cursor: progress; }

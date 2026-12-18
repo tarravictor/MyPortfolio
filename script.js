@@ -154,7 +154,7 @@
     const err = document.getElementById('cvreq-error');
     const stepForm = document.getElementById('cvreq-form-step');
     const stepDone = document.getElementById('cvreq-done');
-    let cvOpener = null, lastText = '';
+    let cvOpener = null;
     const TO = 'victordanielle.tarra@gmail.com';
     const reset = () => { stepForm.hidden = false; stepDone.hidden = true; err.textContent = ''; };
     document.querySelectorAll('.js-cvreq').forEach(b => b.addEventListener('click', () => {
@@ -166,7 +166,10 @@
     cvd.addEventListener('click', e => { if (e.target === cvd) cvd.close(); });
     cvd.addEventListener('close', () => cvOpener?.focus());
     const clean = v => String(v || '').replace(/[\r\n]+/g, ' ').trim();
-    form.addEventListener('submit', e => {
+    const btn = form.querySelector('.cvreq-submit');
+    const btnLabel = btn.querySelector('span');
+    const ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+    form.addEventListener('submit', async e => {
       e.preventDefault();
       const f = form.elements;
       const name = clean(f.name.value), email = clean(f.email.value), reason = clean(f.reason.value);
@@ -177,29 +180,31 @@
       else if (!document.getElementById('cv-consent').checked) bad = [document.getElementById('cv-consent'), 'Please agree to the privacy note.'];
       [f.name, f.email, f.reason].forEach(el => el.removeAttribute('aria-invalid'));
       if (bad) { err.textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus(); return; }
+      if (f._honey.value) return; // bot
       err.textContent = '';
-      const org = clean(f.org.value), role = clean(f.role.value), msg = String(f.message.value || '').trim();
-      lastText = [
-        'Hi Victor,', '',
-        'I would like to request access to your CV.', '',
-        'Name: ' + name,
-        'Email: ' + email,
-        org ? 'Company or school: ' + org : null,
-        role ? 'Role: ' + role : null,
-        'Reason: ' + reason,
-        msg ? '' : null, msg ? 'Message: ' + msg : null,
-        '', 'Thank you!'
-      ].filter(x => x !== null).join('\n');
-      const subject = 'CV access request: ' + name + (org ? ' (' + org + ')' : '');
-      location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastText);
-      stepForm.hidden = true; stepDone.hidden = false;
-    });
-    const copyReq = cvd.querySelector('.js-cvreq-copy');
-    copyReq?.addEventListener('click', async () => {
-      const label = copyReq.lastChild;
-      try { await navigator.clipboard.writeText('To: ' + TO + '\n\n' + lastText); label.textContent = 'Copied'; }
-      catch (_) { label.textContent = 'Copy failed'; }
-      setTimeout(() => { label.textContent = 'Copy request'; }, 2500);
+      const org = clean(f.org.value), role = clean(f.role.value), msg = String(f.message.value || '').trim().slice(0, 600);
+      const payload = {
+        Name: name, Email: email,
+        'Company or school': org || '—', Role: role || '—',
+        Reason: reason, Message: msg || '—',
+        _subject: 'CV access request: ' + name + (org ? ' (' + org + ')' : ''),
+        _replyto: email, _template: 'table', _captcha: 'false'
+      };
+      btn.disabled = true; btnLabel.textContent = 'Sending…';
+      try {
+        const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) === 'false') throw new Error(data.message || 'send failed');
+        document.getElementById('cvreq-who').textContent = name.split(' ')[0];
+        document.getElementById('cvreq-to').textContent = email;
+        form.reset();
+        stepForm.hidden = true; stepDone.hidden = false;
+        stepDone.querySelector('.js-cvreq-close')?.focus();
+      } catch (_) {
+        err.textContent = 'Sorry, your request couldn’t be sent. Please check your connection and try again, or email me at ' + TO + '.';
+      } finally {
+        btn.disabled = false; btnLabel.textContent = 'Request access';
+      }
     });
   }
 
