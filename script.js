@@ -191,6 +191,7 @@
         _replyto: email, _template: 'table', _captcha: 'false'
       };
       btn.disabled = true; btnLabel.textContent = 'Sending…';
+      const slow = setTimeout(() => { btnLabel.textContent = 'Still sending, please wait…'; }, 6000);
       try {
         const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
         const data = await res.json().catch(() => ({}));
@@ -207,6 +208,7 @@
           ? 'Requests aren’t switched on yet. Please email me at ' + TO + ' for now.'
           : 'Sorry, your request couldn’t be sent. Please check your connection and try again, or email me at ' + TO + '.';
       } finally {
+        clearTimeout(slow);
         btn.disabled = false; btnLabel.textContent = 'Request access';
       }
     });
